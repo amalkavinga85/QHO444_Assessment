@@ -1,6 +1,5 @@
 print("Hello World")
-print("Hello World")
-print("Hello World")
+
 
 """
 This module is responsible for the overall program flow. It controls how the user interacts with the
