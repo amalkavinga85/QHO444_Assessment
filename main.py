@@ -8,8 +8,6 @@ Note:   any user input/output should be done in the module 'tui'
         any processing should be done in the module 'process'
         any visualization should be done in the module 'visual'
 """
-import csv
-
 import process
 import tui
 # import process
