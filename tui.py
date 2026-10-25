@@ -9,10 +9,14 @@ Please note that you do not need to read the data file or perform any other such
 
 TITLE= "Disneyland Review Analyser"
 
-
-def header_title():
+def show_title():
     #Display the title of the application
     dashes = len(TITLE) * "-"
     print(dashes)
     print(TITLE)
     print(dashes)
+    print()
+
+def display_load_complete(row_count):
+    print("The dataset has finished loading.")
+    print(f"There are {row_count} rows in the dataset.")

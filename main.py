@@ -10,19 +10,15 @@ Note:   any user input/output should be done in the module 'tui'
 """
 import process
 import tui
-# import process
 # import visual
 def application():
 
     #Display title of the application
-    title = tui.header_title()
-    print(title)
+    tui.show_title()
 
-    #Loading reviews
+    #Loading reviews and display row count of data
     reviews = process.read_csv_rows()
-    print("Finished reading the dataset.")
-    print(f"The dataset contains {len(reviews)} rows (excluding the header).")
-
+    tui.display_load_complete(len(reviews))
 
 
 if __name__ == "__main__":
