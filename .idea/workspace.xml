@@ -4,11 +4,11 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="044d7b6e-511e-4c1d-b20f-92b3540ab55d" name="Changes" comment="new files with enve">
+    <list default="true" id="044d7b6e-511e-4c1d-b20f-92b3540ab55d" name="Changes" comment="adding data file">
+      <change afterPath="$PROJECT_DIR$/testing.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/process.py" beforeDir="false" afterPath="$PROJECT_DIR$/process.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tui.py" beforeDir="false" afterPath="$PROJECT_DIR$/tui.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,6 +17,13 @@
   </component>
   <component name="EmbeddingIndexingInfo">
     <option name="cachedIndexableFilesCount" value="10" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -39,61 +46,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.7474246243174694" />
-      <entry key="MS500" value="1.943438513806008" />
-      <entry key="S2" value="2.0130456887821566" />
-      <entry key="S5" value="2.332804427332451" />
-      <entry key="S10" value="2.8195301208741546" />
-      <entry key="S30" value="3.7321621347369134" />
-      <entry key="S60" value="4.60753894285452" />
-      <entry key="M2" value="5.844579684891469" />
-      <entry key="M5" value="7.358233176947412" />
-      <entry key="M10" value="8.122148163438357" />
-      <entry key="M15" value="8.761995927562253" />
-      <entry key="M30" value="14.853583973051345" />
-      <entry key="H1" value="34.547862774853385" />
-      <entry key="H2" value="62.15330370255976" />
-      <entry key="H4" value="85.98109602260975" />
-      <entry key="D1" value="114.17451319398432" />
-      <entry key="W1" value="119.99728605979105" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000001437" />
+      <entry key="S10" value="1.0000008716188558" />
+      <entry key="S30" value="1.0407155411328914" />
+      <entry key="S60" value="1.7741062226768514" />
+      <entry key="M2" value="5.472529513240447" />
+      <entry key="M5" value="18.588500314211537" />
+      <entry key="M10" value="32.275257493874605" />
+      <entry key="M15" value="39.86167456269188" />
+      <entry key="M30" value="53.38627093120694" />
+      <entry key="H1" value="75.8950359060428" />
+      <entry key="H2" value="106.33354371717428" />
+      <entry key="H4" value="133.52370396416165" />
+      <entry key="D1" value="166.7867369672162" />
+      <entry key="W1" value="173.78973577458564" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="1.2927423033233493E-197" />
-      <entry key="S30" value="2.3588218448930442E-66" />
-      <entry key="S60" value="1.7200397727173903E-33" />
-      <entry key="M2" value="6.350924642831855E-17" />
-      <entry key="M5" value="8.484837633264225E-7" />
-      <entry key="M10" value="0.002635765446246605" />
-      <entry key="M15" value="0.0413677709736751" />
-      <entry key="M30" value="0.683635881527145" />
-      <entry key="H1" value="2.841394853049522" />
-      <entry key="H2" value="5.827326048368543" />
-      <entry key="H4" value="8.357983743122766" />
-      <entry key="D1" value="11.297180480061947" />
-      <entry key="W1" value="11.896960658020804" />
+      <entry key="MS500" value="5.110425057063159E-119" />
+      <entry key="S2" value="2.674963370106363E-30" />
+      <entry key="S5" value="1.551058309951453E-12" />
+      <entry key="S10" value="1.4801764356132866E-6" />
+      <entry key="S30" value="0.017082996191694007" />
+      <entry key="S60" value="0.18336617017098822" />
+      <entry key="M2" value="0.6043559460572424" />
+      <entry key="M5" value="1.238576162536069" />
+      <entry key="M10" value="1.5743731683561994" />
+      <entry key="M15" value="1.7201255240728488" />
+      <entry key="M30" value="2.264843449615377" />
+      <entry key="H1" value="4.144652089638847" />
+      <entry key="H2" value="7.114769737312416" />
+      <entry key="H4" value="9.840671840043678" />
+      <entry key="D1" value="13.178908784021386" />
+      <entry key="W1" value="13.879116687348" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8355978546213857" />
-      <entry key="MS500" value="1.3748663058512147" />
-      <entry key="S2" value="1.806165551043211" />
-      <entry key="S5" value="2.1713856451941393" />
-      <entry key="S10" value="2.675979434013224" />
-      <entry key="S30" value="3.6502012579084995" />
-      <entry key="S60" value="4.557170625877857" />
-      <entry key="M2" value="5.814932816837395" />
-      <entry key="M5" value="7.344550809860776" />
-      <entry key="M10" value="8.117505621489851" />
-      <entry key="M15" value="8.798208267195575" />
-      <entry key="M30" value="15.532944107759075" />
-      <entry key="H1" value="37.38432665376107" />
-      <entry key="H2" value="67.9762170389037" />
-      <entry key="H4" value="94.3360408227986" />
-      <entry key="D1" value="125.47102465024362" />
-      <entry key="W1" value="131.89414637966388" />
+      <entry key="MS100" value="0.9395227492140118" />
+      <entry key="MS500" value="0.9876008614453725" />
+      <entry key="S2" value="0.9968856972203758" />
+      <entry key="S5" value="0.998753113085547" />
+      <entry key="S10" value="0.9993777185021375" />
+      <entry key="S30" value="1.0528287089111141" />
+      <entry key="S60" value="1.930335650050827" />
+      <entry key="M2" value="6.02900033477829" />
+      <entry key="M5" value="19.782010608405212" />
+      <entry key="M10" value="33.81757753094218" />
+      <entry key="M15" value="41.55723401759638" />
+      <entry key="M30" value="55.63580646912175" />
+      <entry key="H1" value="80.0291012348741" />
+      <entry key="H2" value="113.44094438844795" />
+      <entry key="H4" value="143.3597586265584" />
+      <entry key="D1" value="179.96468665986373" />
+      <entry key="W1" value="187.66870976835014" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -105,30 +112,38 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.process.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/AMAL/PycharmProjects/QHO444_Assessment&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.main.executor": "Run",
+    "Python.process.executor": "Run",
+    "Python.testing.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/AMAL/PycharmProjects/QHO444_Assessment",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
-  <component name="RunManager" selected="Python.main">
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\AMAL\PycharmProjects\QHO444_Assessment" />
+    </key>
+  </component>
+  <component name="RunManager">
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="QHO444_Assessment" />
       <option name="ENV_FILES" value="" />
@@ -208,7 +223,7 @@
       <workItem from="1792832706662" duration="19000" />
       <workItem from="1792833018543" duration="16000" />
       <workItem from="1792833121076" duration="41000" />
-      <workItem from="1792938691922" duration="3002000" />
+      <workItem from="1792938691922" duration="4133000" />
     </task>
     <task id="LOCAL-00001" summary="new files">
       <option name="closed" value="true" />
@@ -242,7 +257,23 @@
       <option name="project" value="LOCAL" />
       <updated>1792601602453</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="new files with enve">
+      <option name="closed" value="true" />
+      <created>1792946622382</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1792946622382</updated>
+    </task>
+    <task id="LOCAL-00006" summary="adding data file">
+      <option name="closed" value="true" />
+      <created>1792946638448</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1792946638448</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -262,10 +293,12 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="new files" />
     <MESSAGE value="new files with enve" />
-    <option name="LAST_COMMIT_MESSAGE" value="new files with enve" />
+    <MESSAGE value="adding data file" />
+    <option name="LAST_COMMIT_MESSAGE" value="adding data file" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/QHO444_Assessment$process.coverage" NAME="process Coverage Results" MODIFIED="1792946188529" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/QHO444_Assessment$main.coverage" NAME="main Coverage Results" MODIFIED="1792946182324" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/QHO444_Assessment$testing.coverage" NAME="testing Coverage Results" MODIFIED="1792946988282" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/QHO444_Assessment$main.coverage" NAME="main Coverage Results" MODIFIED="1792947617256" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

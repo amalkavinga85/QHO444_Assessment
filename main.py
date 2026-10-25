@@ -9,18 +9,22 @@ Note:   any user input/output should be done in the module 'tui'
         any visualization should be done in the module 'visual'
 """
 import csv
+
+import process
 import tui
 # import process
 # import visual
 def application():
 
+    #Display title of the application
     title = tui.header_title()
     print(title)
-    with open("disneyland_reviews.csv") as csv_file:
-        csv_reader = csv.reader(csv_file)
-        for values in csv_reader:
-            pass
-            # print(values)
+
+    #Loading reviews
+    reviews = process.read_csv_rows()
+    print("Finished reading the dataset.")
+    print(f"The dataset contains {len(reviews)} rows (excluding the header).")
+
 
 
 if __name__ == "__main__":
