@@ -7,3 +7,12 @@ Any errors or invalid inputs should be handled appropriately.
 Please note that you do not need to read the data file or perform any other such processing in this module.
 """
 
+TITLE= "Disneyland Review Analyser"
+
+
+def header_title():
+    #Display the title of the application
+    dashes = len(TITLE) * "-"
+    print(dashes)
+    print(TITLE)
+    print(dashes)
