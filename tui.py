@@ -1,16 +1,26 @@
-"""
-TUI is short for Text-User Interface. This module is responsible for communicating with the user.
-The functions in this module will display information to the user and/or retrieve a response from the user.
-Each function in this module should utilise any parameters and perform user input/output.
-A function may also need to format and/or structure a response e.g. return a list, tuple, etc.
-Any errors or invalid inputs should be handled appropriately.
-Please note that you do not need to read the data file or perform any other such processing in this module.
-"""
-
 TITLE= "Disneyland Review Analyser"
 
+MAIN_MENU_OPTIONS = {
+    "A": "View Data",
+    "B": "Visualise Data",
+    "X": "Exit",
+}
+
+SUB_MENU_DATA_OPTIONS = {
+    "A": "View Reviews by Park",
+    "B": "Number of Reviews by Park and Reviewer Location",
+    "C": "Average Score per year by Park",
+    "D": "Average Score per Park by Reviewer Location",
+}
+
+VISUALISE_OPTIONS = {
+    "A": "Most reviewed Parks",
+    "B": "Park Ranking by Nationality",
+    "C": "Most Popular Month by Park",
+}
+
 def show_title():
-    #Display the title of the application
+    #Display the title of the application.
     dashes = len(TITLE) * "-"
     print(dashes)
     print(TITLE)
@@ -19,4 +29,44 @@ def show_title():
 
 def display_load_complete(row_count):
     print("The dataset has finished loading.")
-    print(f"There are {row_count} rows in the dataset.")
+    print(f"There are {row_count} rows in the dataset.\n")
+
+########### MENUS ###########
+"""In this block of code, displaying the menu based on user input, and return selected choice"""
+
+#Function for display main menu.
+def display_main_menu():
+    print("Please enter the letter which corresponds with your desired choice:")
+    #Display main menu and return the selected menu choice.
+    return display_menu(MAIN_MENU_OPTIONS)
+
+#display sub menu options .
+def display_sub_main_menu():
+    print("Please enter one of the following options::")
+    # Display main menu and return the selected menu choice.
+    return display_menu(SUB_MENU_DATA_OPTIONS)
+
+#display visualize options menu .
+def display_visualize_menu():
+    print("Please enter one of the following options::")
+    # Display main menu and return the selected menu choice.
+    return display_menu(VISUALISE_OPTIONS)
+
+def display_menu(options):
+    for key, value in options.items():
+        print(f"    [{key}] {value}")
+
+    #Selecting the option from the menu.
+    choice = input().strip().upper()
+    return choice
+########
+
+######## VALIDATIONS #############
+def confirm_choice(choice, menu_options):
+    #Confirm a valid menu selection using the assigned wording.
+    print(f"You have chosen option {choice} - {menu_options[choice]}")
+
+def display_invalid_choice():
+    #Inform the user that their menu choice was not valid.
+    print("Invalid menu choice. Please try again.")
+########
