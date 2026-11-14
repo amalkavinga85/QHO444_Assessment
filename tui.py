@@ -63,6 +63,7 @@ def display_menu(options):
     choice = input().strip().upper()
     return choice
 
+
 #|||||||||||||||||||||||||||||||| VALIDATIONS ||||||||||||||||||||||||||||||||
 def confirm_choice(choice, menu_options):
     #Confirm a valid menu selection using the assigned wording.

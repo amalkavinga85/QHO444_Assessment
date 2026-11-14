@@ -6,6 +6,7 @@ def option_view_data():
     #Display the View Data sub-menu and receive the user's choice.
     choice = tui.display_sub_menu()
 
+
     if choice in tui.SUB_MENU_DATA_OPTIONS:#Validation the input choice
         tui.confirm_choice(choice, tui.SUB_MENU_DATA_OPTIONS)
     else:
