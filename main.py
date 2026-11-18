@@ -17,10 +17,11 @@ def application():
         #Choice is return from the tui.py/display_menu
         choice = tui.display_main_menu()
         if choice not in tui.MAIN_MENU_OPTIONS:
+            #Return to main menu when entering invalid option from tui.py
             tui.display_invalid_choice()
             continue
 
-        # Return to main menu when entering invalid option
+        #Confirming the valid choice from tui.py
         tui.confirm_choice(choice, tui.MAIN_MENU_OPTIONS)
 
         if choice == "A": #View Data

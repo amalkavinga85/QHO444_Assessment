@@ -67,26 +67,29 @@ def display_visualize_menu():
 ########################### MAIN MENU SELECTION ################################################
 #Main menu selection "A" - view data
 def option_view_data():
-    #Display the View Data sub-menu and receive the user's choice.
-    choice = display_sub_menu()
-
-    # Validation the input choice
-    if choice in SUB_MENU_DATA_OPTIONS:
-        confirm_choice(choice, SUB_MENU_DATA_OPTIONS)
-    else:
-        display_invalid_choice()
+    while True:
+        #Display the View Data sub-menu and receive the user's choice.
+        choice = display_sub_menu()
+        # Validation the input choice
+        if choice not in SUB_MENU_DATA_OPTIONS:
+            display_invalid_choice()
+            continue
+        else:
+            confirm_choice(choice, SUB_MENU_DATA_OPTIONS)
+            break
 
 #Main menu selection "B" - visualize data
 def option_visualize_data():
-    #Display the Visualize Data sub-menu and receive the user's choice.
-    choice = display_visualize_menu()
-
-    # Validation the input choice
-    if choice in VISUALIZE_OPTIONS:
-        confirm_choice(choice, VISUALIZE_OPTIONS)
-    else:
-        display_invalid_choice()
-
+    while True:
+        #Display the Visualize Data sub-menu and receive the user's choice.
+        choice = display_visualize_menu()
+        # Validation the input choice
+        if choice not in VISUALIZE_OPTIONS:
+            display_invalid_choice()
+            continue
+        else:
+            confirm_choice(choice, VISUALIZE_OPTIONS)
+            break
 
 ########################### VALIDATIONS ######################################################
 def confirm_choice(choice, menu_options):
@@ -95,4 +98,4 @@ def confirm_choice(choice, menu_options):
 
 def display_invalid_choice():
     #Inform the user that their menu choice was not valid.
-    print("Invalid menu choice!. Please try again.")
+    print("Invalid menu choice!. Please try again.\n")
