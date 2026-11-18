@@ -31,11 +31,9 @@ def display_load_complete(row_count):
     print("The dataset has finished loading.")
     print(f"There are {row_count} rows in the dataset.\n")
 
-#|||||||||||||||||||||||||||||||| MENUS ||||||||||||||||||||||||||||||||
-"""
-In this block of code, displaying the menu based on user input, 
-and return selected choice
-"""
+########################### MENUS ##############################
+# #In this block of code, displaying the menu based on user input, and return selected choice
+
 #Function for display main menu.
 def display_main_menu():
     print("Please enter the letter which corresponds with your desired choice:")
@@ -64,7 +62,7 @@ def display_menu(options):
     return choice
 
 
-#|||||||||||||||||||||||||||||||| VALIDATIONS ||||||||||||||||||||||||||||||||
+########################### VALIDATIONS ##############################
 def confirm_choice(choice, menu_options):
     #Confirm a valid menu selection using the assigned wording.
     print(f"You have chosen option {choice} - {menu_options[choice]}.\n")
