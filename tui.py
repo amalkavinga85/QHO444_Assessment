@@ -5,93 +5,88 @@ MAIN_MENU_OPTIONS = {
     "B": "Visualize Data",
     "X": "Exit",
 }
-
-SUB_MENU_DATA_OPTIONS = {
+SUB_MENU_OPTION_A = {
     "A": "View Reviews by Park",
     "B": "Number of Reviews by Park and Reviewer Location",
     "C": "Average Score per year by Park",
     "D": "Average Score per Park by Reviewer Location",
 }
-
-VISUALIZE_OPTIONS = {
+SUB_MENU_OPTION_B = {
     "A": "Most reviewed Parks",
     "B": "Park Ranking by Nationality",
     "C": "Most Popular Month by Park",
 }
+BRANCHES_OPTIONS = {}
 
+
+#TITLE OF THE APPLICATION
+#------------------------
 def show_title():
-    #Display the title of the application.
     dashes = len(TITLE) * "-"
     print(dashes)
     print(TITLE)
     print(dashes)
     print()
 
-def display_load_complete(row_count):
-    print("The dataset has finished loading.")
-    print(f"There are {row_count} rows in the dataset.\n")
 
-
-#Code block for display meny items according to the choice.
+#DISPLAY MENU OPTIONS ON SCREEN
+#-------------------------------------------
 def display_menu(options):
     for key, value in options.items():
-        print(f"    [{key}] {value}")
+        print(f"    [{key}] {value.replace("_", " ")}")
 
     #Selecting the option from the menu.
     print("\nEnter Choice: ", end="")
     choice = input().strip().upper()
     return choice
 
-########################### MENUS ###########################################################
-# #In this block of code, displaying the menu based on user input, and return selected choice
 
-#Function for display main menu.
-def display_main_menu():
+#USER INPUT AND CALL DISPLAY MENU FUNCTION
+#-----------------------------------------
+def display_menu_on_selection(menu):
     print("Please enter the letter which corresponds with your desired choice:")
     #Display main menu and return the selected menu choice.
-    return display_menu(MAIN_MENU_OPTIONS)
-
-#Display sub menu options.
-def display_sub_menu():
-    print("Please enter one of the following options:")
-    # Display main menu and return the selected menu choice.
-    return display_menu(SUB_MENU_DATA_OPTIONS)
-
-#Display visualize options menu .
-def display_visualize_menu():
-    print("Please enter one of the following options:")
-    # Display main menu and return the selected menu choice.
-    return display_menu(VISUALIZE_OPTIONS)
+    return display_menu(menu)
 
 
-########################### MAIN MENU SELECTION ################################################
-#Main menu selection "A" - view data
-def option_view_data():
+#DISPLAY UNIQUE BRANCHES
+#-----------------------
+def unique_branches(data):
+    branches = []
+    for i in data:
+        # Replacing _ with space
+        branch = i[-1]
+        # Populate unique branches
+        if branch not in branches:
+            branches.append(branch)
+
+    #Assigning character for the branch and converting the list to dictionary
+    char_num = ord(A) #Starting character A (ASCII character value)
+    for n in branches:
+        BRANCHES_OPTIONS[chr(char_num)] = n
+        char_num += 1
+    return BRANCHES_OPTIONS
+
+
+#VALIDATING USER INPUT
+#---------------------
+def user_selection(menu):
     while True:
-        #Display the View Data sub-menu and receive the user's choice.
-        choice = display_sub_menu()
+        #Display the sub-menu and return the user's choice.
+        choice = display_menu_on_selection(menu)
+
         # Validation the input choice
-        if choice not in SUB_MENU_DATA_OPTIONS:
+        if choice not in menu:
             display_invalid_choice()
             continue
         else:
-            confirm_choice(choice, SUB_MENU_DATA_OPTIONS)
+            confirm_choice(choice, menu)
             break
+    return choice
 
-#Main menu selection "B" - visualize data
-def option_visualize_data():
-    while True:
-        #Display the Visualize Data sub-menu and receive the user's choice.
-        choice = display_visualize_menu()
-        # Validation the input choice
-        if choice not in VISUALIZE_OPTIONS:
-            display_invalid_choice()
-            continue
-        else:
-            confirm_choice(choice, VISUALIZE_OPTIONS)
-            break
 
-########################### VALIDATIONS ######################################################
+##INPUT VALIDATIONS MESSAGE OUTPUT
+#---------------------------------
 def confirm_choice(choice, menu_options):
     #Confirm a valid menu selection using the assigned wording.
     print(f"You have chosen option {choice} - {menu_options[choice]}.\n")
@@ -99,3 +94,4 @@ def confirm_choice(choice, menu_options):
 def display_invalid_choice():
     #Inform the user that their menu choice was not valid.
     print("Invalid menu choice!. Please try again.\n")
+

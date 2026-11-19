@@ -8,28 +8,51 @@ def application():
     #Calling this function from tui.py/show_title
     tui.show_title()
 
-    #Loading reviews and display row count of data.
-    #Calling this function from process.py/read_csv_rows()
-    reviews = process.read_csv_rows()
-    tui.display_load_complete(len(reviews))
+    #Importing header and data of reviews
+    header, reviews = process.read_csv_rows()
+
+    #Display reviews count
+    process.display_load_complete(len(reviews))
+
+    # Populate Branches in empty branches dictionary
+    tui.unique_branches(reviews)
 
     while True:
-        #Choice is return from the tui.py/display_menu
-        choice = tui.display_main_menu()
-        if choice not in tui.MAIN_MENU_OPTIONS:
-            #Return to main menu when entering invalid option from tui.py
-            tui.display_invalid_choice()
-            continue
+        #Main menu options
+        main_menu = tui.MAIN_MENU_OPTIONS
 
-        #Confirming the valid choice from tui.py
-        tui.confirm_choice(choice, tui.MAIN_MENU_OPTIONS)
+        #User selected option from the main menu options
+        choice = tui.user_selection(main_menu)
 
-        if choice == "A": #View Data
-            tui.option_view_data()
+        #Below code will execute the program based on the selected menu option by user
+        #-----------------------------------------------------------------------------
+
+        ## OPTION-A - View Data selection
+        if choice == "A":
+
+            option_a = tui.SUB_MENU_OPTION_A
+            # User selected option from the sub menu options
+            choice = tui.user_selection(option_a)
+
+            if choice == "A":
+                branches = tui.BRANCHES_OPTIONS
+                #Calling display branch menu to create the branch menu
+                choice = tui.user_selection(branches)
+
+                #Confirming the selection is in the branch options
+                tui.confirm_choice(choice, branch)
+
+
+
+
+        ## OPTION-B #############
         elif choice == "B": #Visualize Data
             tui.option_visualize_data()
+
+        ## OPTION-C ##############
         elif choice == "X": #Exit from the menu
             break
+
 
 if __name__ == "__main__":
     application()
