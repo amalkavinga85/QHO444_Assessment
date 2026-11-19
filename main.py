@@ -1,49 +1,51 @@
 import process
 import tui
+from tui import Reports
 # import visual
 
 ########################### MAIN APPLICATION ##############################
 def application():
-    #Display title of the application.
-    #Calling this function from tui.py/show_title
+
+    """Displaying menu title at the beginning of the application"""
     tui.show_title()
 
-    #Importing header and data of reviews
+    """Importing all the reviews and headers. after counting the number of reviews made"""
     header, reviews = process.read_csv_rows()
-
-    #Display reviews count
     process.display_load_complete(len(reviews))
 
-    # Populate unique ranches in empty BRANCHES_OPTIONS dictionary
+    """
+    Populate unique ranches in empty BRANCHES_OPTIONS dictionary.
+    """
     tui.unique_branches(reviews)
 
-
     while True:
-        #Main menu options
+        #Main menu options and returning the user selected option
         main_menu = tui.MAIN_MENU_OPTIONS
-
-        #User selected option from the main menu options
         choice = tui.user_selection(main_menu)
 
-        #Below code will execute the program based on the selected menu option by user
-        #-----------------------------------------------------------------------------
+        """
+        Below code will execute the program based on the selected menu option by user
+        """
 
         ## OPTION-A - View Data selection
         if choice == "A":
             option_a = tui.SUB_MENU_OPTION_A
-
-            # User selected option from the sub menu options
             choice = tui.user_selection(option_a)
 
-            if choice == "A":
-                branches_list = tui.BRANCHES_OPTIONS
+            """
+            Calling display branch menu to create the branch menu, 
+            confirming the selection is in the branch options
+            """
+            unique_branches = tui.BRANCHES_OPTIONS
+            choice = tui.user_selection(unique_branches)
 
-                #Calling display branch menu to create the branch menu
-                choice = tui.user_selection(branches_list)
-
-                #Confirming the selection is in the branch options
-                tui.confirm_choice(choice, branches_list)
-
+            keys_values = unique_branches.keys()
+            for key in keys_values:
+                if choice == key:
+                    location = unique_branches[choice]
+                    report = Reports("", "", location= location)
+                    report.reviews_by_park()
+                    print()
 
 
 

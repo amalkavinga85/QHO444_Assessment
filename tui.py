@@ -1,3 +1,5 @@
+import process
+
 TITLE= "Disneyland Review Analyser"
 
 MAIN_MENU_OPTIONS = {
@@ -93,4 +95,26 @@ def confirm_choice(choice, menu_options):
 def display_invalid_choice():
     #Inform the user that their menu choice was not valid.
     print("Invalid menu choice!. Please try again.\n")
+
+
+#ASKING USER TO ENTER PARK NAME
+#------------------------------
+def selected_park():
+    pass
+
+
+
+class Reports:
+    def __init__(self, year, branch, location):
+        self.year = year
+        self.branch = branch
+        self.location = location
+        self.header, self.reviews = process.read_csv_rows()
+
+    def reviews_by_park(self):
+        for review in self.reviews:
+            if review[-1] == self.location:
+                print(review)
+
+
 

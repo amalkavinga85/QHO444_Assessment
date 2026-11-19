@@ -6,13 +6,14 @@ file = "disneyland_reviews.csv"
 #Read data from cvs and adding to a list
 def read_csv_rows(filepath=file):
 
-    data = []
+    reviews = []
     with open(filepath, newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
         header = next(reader) #skip header row
         for row in reader:
-            data.append(row)
-    return header, data
+            reviews.append(row)
+            reviews.append(row)
+    return header, reviews
 
 
 #ROW COUNT OF THE DATA
