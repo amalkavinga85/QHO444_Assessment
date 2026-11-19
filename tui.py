@@ -51,17 +51,16 @@ def display_menu_on_selection(menu):
 
 #DISPLAY UNIQUE BRANCHES
 #-----------------------
-def unique_branches(data):
+def unique_branches(reviews):
     branches = []
-    for i in data:
-        # Replacing _ with space
-        branch = i[-1]
+    for review in reviews:
+        branch = review[-1]
         # Populate unique branches
         if branch not in branches:
             branches.append(branch)
 
     #Assigning character for the branch and converting the list to dictionary
-    char_num = ord(A) #Starting character A (ASCII character value)
+    char_num = ord('A') #Starting character A (ASCII character value)
     for n in branches:
         BRANCHES_OPTIONS[chr(char_num)] = n
         char_num += 1
@@ -89,7 +88,7 @@ def user_selection(menu):
 #---------------------------------
 def confirm_choice(choice, menu_options):
     #Confirm a valid menu selection using the assigned wording.
-    print(f"You have chosen option {choice} - {menu_options[choice]}.\n")
+    print(f"You have chosen option {choice} - {menu_options[choice].replace("_", " ")}.\n")
 
 def display_invalid_choice():
     #Inform the user that their menu choice was not valid.

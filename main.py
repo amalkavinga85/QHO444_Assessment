@@ -14,8 +14,9 @@ def application():
     #Display reviews count
     process.display_load_complete(len(reviews))
 
-    # Populate Branches in empty branches dictionary
+    # Populate unique ranches in empty BRANCHES_OPTIONS dictionary
     tui.unique_branches(reviews)
+
 
     while True:
         #Main menu options
@@ -29,25 +30,26 @@ def application():
 
         ## OPTION-A - View Data selection
         if choice == "A":
-
             option_a = tui.SUB_MENU_OPTION_A
+
             # User selected option from the sub menu options
             choice = tui.user_selection(option_a)
 
             if choice == "A":
-                branches = tui.BRANCHES_OPTIONS
+                branches_list = tui.BRANCHES_OPTIONS
+
                 #Calling display branch menu to create the branch menu
-                choice = tui.user_selection(branches)
+                choice = tui.user_selection(branches_list)
 
                 #Confirming the selection is in the branch options
-                tui.confirm_choice(choice, branch)
+                tui.confirm_choice(choice, branches_list)
 
 
 
 
         ## OPTION-B #############
         elif choice == "B": #Visualize Data
-            tui.option_visualize_data()
+            pass
 
         ## OPTION-C ##############
         elif choice == "X": #Exit from the menu
