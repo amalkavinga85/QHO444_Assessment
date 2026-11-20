@@ -97,12 +97,8 @@ def display_invalid_choice():
     print("Invalid menu choice!. Please try again.\n")
 
 
-#ASKING USER TO ENTER PARK NAME
-#------------------------------
-def selected_park():
-    pass
-
-
+#CLASS FOR THE REPORTS
+#---------------------
 
 class Reports:
     def __init__(self, year, branch, location):
