@@ -1,8 +1,13 @@
+from pip._internal import locations
+
 import process
 import tui
 from tui import Reports
+import sys
+
 # import visual
 
+print(sys.version)
 ########################### MAIN APPLICATION ##############################
 def application():
 
@@ -18,31 +23,42 @@ def application():
 
     while True:
         #Main menu options and returning the user selected option
-        main_menu = tui.MAIN_MENU_OPTIONS
-        choice = tui.user_selection(main_menu)
+        choice = tui.user_selection(tui.MAIN_MENU_OPTIONS)
 
-        #Below code will execute the program based on the selected menu option by user.
+        #Below code will execute the application based on the selected menu option by user.
         #-----------------------------------------------------------------------------
         ## OPTION-A - View Data selection
         if choice == "A":
-            option_a = tui.SUB_MENU_OPTION_A
-            tui.user_selection(option_a)
+            choice = tui.user_selection(tui.SUB_MENU_OPTION_A) #Sub-menu selection for view data
 
-            ##########IF A ################################################## OPTION A NEED TO BE UPDATED
-            #Calling display branch menu to create the branch menu.
-            unique_branches = tui.BRANCHES_OPTIONS
-            choice = tui.user_selection(unique_branches)
+            list_of_branches = tui.BRANCHES_OPTIONS.keys() #Collect branch option (A, B, C)
 
-            #Sub menu selections in the
-            options = unique_branches.keys()
-            for selected in options:
-                if choice == selected:
-                    location = unique_branches[choice]
-                    report = Reports("", "", location= location)
-                    report.reviews_by_park()
-                    print() #Printing new line after the data previewed.
+            if choice == 'A': #"A": "View Reviews by Park"
+                #Passing full menu to get selected option (A or B ...)
+                choice = tui.user_selection(tui.BRANCHES_OPTIONS)
+                print(choice)
 
-            ##########IF B ################################################## OPTION A NEED TO BE UPDATED
+                #Checking if selected choice in the options or not.
+                for selected in list_of_branches:
+                    if choice == selected:
+                        branch = tui.BRANCHES_OPTIONS[choice]
+                        report = Reports(year="", branch=branch, location="")
+                        # execute class method to run report by branch
+                        report.reviews_by_branch()
+                        print()
+
+            elif choice == "B":
+                choice = tui.user_selection(tui.BRANCHES_OPTIONS)
+                for selected in list_of_branches: #Checking if selected choice in the options or not.
+
+                    if choice == selected:
+                        branch = tui.BRANCHES_OPTIONS[choice]
+                        location = tui.location_input(reviews)
+                        report = Reports(year="", branch=branch, location=location)
+                        #Execute class method to run report by branch and location.
+                        report.reviews_by_branch_location()
+                        print()
+
 
         ##OPTION-B - Visualize Data
         elif choice == "B": #Visualize Data

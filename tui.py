@@ -51,24 +51,6 @@ def display_menu_on_selection(menu):
     return display_menu(menu)
 
 
-#DISPLAY UNIQUE BRANCHES
-#-----------------------
-def unique_branches(reviews):
-    branches = []
-    for review in reviews:
-        branch = review[-1]
-        # Populate unique branches
-        if branch not in branches:
-            branches.append(branch)
-
-    #Assigning character for the branch and converting the list to dictionary
-    char_num = ord('A') #Starting character A (ASCII character value)
-    for n in branches:
-        BRANCHES_OPTIONS[chr(char_num)] = n
-        char_num += 1
-    return BRANCHES_OPTIONS
-
-
 #VALIDATING USER INPUT
 #---------------------
 def user_selection(menu):
@@ -86,20 +68,52 @@ def user_selection(menu):
     return choice
 
 
+#DISPLAY UNIQUE BRANCHES
+#-----------------------
+def unique_branches(reviews):
+    branches = []
+    for review in reviews:
+        branch = review[-1]
+        # Populate unique branches
+        if branch not in branches:
+            branches.append(branch)
+
+
+    #Assigning character for the branch and converting the list to dictionary
+    char_num = ord('A') #Starting character A (ASCII character value)
+    for n in branches:
+        BRANCHES_OPTIONS[chr(char_num)] = n
+        char_num += 1
+    return BRANCHES_OPTIONS
+
+
 ##INPUT VALIDATIONS MESSAGE OUTPUT
 #---------------------------------
 def confirm_choice(choice, menu_options):
     #Confirm a valid menu selection using the assigned wording.
     print(f"You have chosen option {choice} - {menu_options[choice].replace("_", " ")}.\n")
 
+
 def display_invalid_choice():
     #Inform the user that their menu choice was not valid.
     print("Invalid menu choice!. Please try again.\n")
 
 
+##USER INPUT FOR THE LOCATION
+#----------------------------
+def location_input(reviews):
+    print("Please type the location you would like to review: ")
+
+    while True:
+        location = input("Location: ").lower()
+        for review in reviews:
+            if review[-2].lower() == location:
+                return location
+        print("Please enter correct location!, try again.\n")
+
+
 #CLASS FOR THE REPORTS
 #---------------------
-
 class Reports:
     def __init__(self, year, branch, location):
         self.year = year
@@ -107,10 +121,21 @@ class Reports:
         self.location = location
         self.header, self.reviews = process.read_csv_rows()
 
-    def reviews_by_park(self):
+    def reviews_by_branch(self):
         for review in self.reviews:
-            if review[-1] == self.location:
+            branch = review[-1]
+            if branch == self.branch:
                 print(review)
+
+    def reviews_by_branch_location(self):
+        print(self.header)
+        for review in self.reviews:
+            branch = review[-1]
+            location = review[-2].lower()
+            #Only print reviews when both location and branch match
+            if branch == self.branch and location == self.location:
+                 print(review)
+
 
 
 
