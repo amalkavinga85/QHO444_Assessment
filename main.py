@@ -56,7 +56,7 @@ def application():
                         location = tui.location_input(reviews)
                         report = Reports(year="", branch=branch, location=location)
                         #Execute class method to run report by branch and location.
-                        report.reviews_by_branch_location()
+                        report.number_of_reviews_by_branch_location()
                         print()
 
 

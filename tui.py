@@ -127,6 +127,17 @@ class Reports:
             if branch == self.branch:
                 print(review)
 
+    def number_of_reviews_by_branch_location(self):
+        No_of_reviews = 0
+        for review in self.reviews:
+            branch = review[-1]
+            location = review[-2].lower()
+            #Only print reviews when both location and branch match
+            if branch == self.branch and location == self.location:
+                No_of_reviews += 1
+
+        print(f"Branch: {branch.replace("_", " ")}\nNumber of Reviews: {No_of_reviews} Reviews\n")
+
     def reviews_by_branch_location(self):
         print(self.header)
         for review in self.reviews:
