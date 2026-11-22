@@ -1,7 +1,7 @@
 import process
 import tui
 from tui import Reports
-# import visual
+from visual import VisualizingData
 
 ### MAIN APPLICATION ###
 def application():
@@ -20,20 +20,22 @@ def application():
         #Main menu options and returning the user selected option
         choice = tui.user_selection(tui.MAIN_MENU_OPTIONS)
 
-        #Below code will execute the application based on the selected menu option by user.
+        # Collect branch option (A, B, C)
+        list_of_branches = tui.BRANCHES_OPTIONS.keys()
+        # ---------------------------------------------
+
+                #Below code will execute the application based on the selected menu option by user.
         #-----------------------------------------------------------------------------
         ## OPTION-A - View Data selection
         if choice == "A":
-            choice = tui.user_selection(tui.SUB_MENU_OPTION_A) #Sub-menu selection for view data
-
-            list_of_branches = tui.BRANCHES_OPTIONS.keys() #Collect branch option (A, B, C)
+            # Sub-menu selection for view data
+            choice = tui.user_selection(tui.SUB_MENU_OPTION_A)
 
             if choice == 'A': #"A": "View Reviews by Branch(park)"
                 #Passing full menu to get selected option (A or B ...)
                 choice = tui.user_selection(tui.BRANCHES_OPTIONS)
-                print(choice)
 
-                #Checking if selected choice in the options or not.
+                #Checking if selected choice in the options or not
                 for selected in list_of_branches:
                     if choice == selected:
                         branch = tui.BRANCHES_OPTIONS[choice]
@@ -45,7 +47,7 @@ def application():
 
             elif choice == "B": #Number of Reviews by Park and Reviewer Location
                 choice = tui.user_selection(tui.BRANCHES_OPTIONS)
-                # Checking if selected choice in the options or not.
+                # Checking if selected choice in the options or not
                 for selected in list_of_branches:
 
                     if choice == selected:
@@ -53,7 +55,7 @@ def application():
                         location = tui.location_input(reviews)
                         report = Reports(year="", branch=branch, location=location)
 
-                        #Execute class method to run report by branch and location.
+                        #Execute class method to run report by branch and location
                         report.number_of_reviews_by_branch_location()
                         print()
 
@@ -71,10 +73,26 @@ def application():
                         report.reviews_by_branch_year()
                         print()
 
+            elif choice == "D":  #Average Score per Park by Reviewer Location
+                pass
 
         ##OPTION-B - Visualize Data
         elif choice == "B": #Visualize Data
-            pass
+            # Sub-menu selection for view data
+            choice = tui.user_selection(tui.SUB_MENU_OPTION_B)
+
+            if choice == 'A': #Most reviewed Parks
+                reviews = VisualizingData(header=header, reviews=reviews)
+                reviews.reviews_per_branch()
+
+            elif choice == 'B': #Park Ranking by Nationality
+                #User input for the branch
+                choice = tui.user_selection(tui.BRANCHES_OPTIONS)
+                for selected in list_of_branches:
+                    if choice == selected:
+                        branch = tui.BRANCHES_OPTIONS[choice]
+
+
 
         ##OPTION- X - Exit the program
         elif choice == "X": #Exit from the menu

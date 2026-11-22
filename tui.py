@@ -115,10 +115,10 @@ def year(reviews):
     print("Please type the year: ")
 
     while True:
-        year = input("Year: ").strip()
+        year_of_review = input("Year: ").strip()
         for review in reviews:
-            if year in review[-3].split("-")[0]:
-                return year
+            if year_of_review in review[-3].split("-")[0]:
+                return year_of_review
         print("Please enter year correctly!, try again.\n")
 
 
@@ -159,11 +159,11 @@ class Reports:
         number_of_ratings = 0
         for review in self.reviews:
             branch = review[-1]
-            year = review[-3].split("-")[0]
+            year_of_review = review[-3].split("-")[0]
             ratings = int(review[1])
 
             #Only print reviews when both year and branch match
-            if branch == self.branch and year == self.year:
+            if branch == self.branch and year_of_review == self.year:
                  sum_rating += ratings
                  number_of_ratings += 1
         average_rating = sum_rating / number_of_ratings

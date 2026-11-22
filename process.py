@@ -12,7 +12,6 @@ def read_csv_rows(filepath=file):
         header = next(reader) #skip header row
         for row in reader:
             reviews.append(row)
-            reviews.append(row)
     return header, reviews
 
 
