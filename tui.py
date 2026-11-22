@@ -18,7 +18,7 @@ SUB_MENU_OPTION_B = {
     "B": "Park Ranking by Nationality",
     "C": "Most Popular Month by Park",
 }
-BRANCHES_OPTIONS = {}
+PARKS_OPTIONS = {}
 
 
 #TITLE OF THE APPLICATION
@@ -68,23 +68,23 @@ def user_selection(menu):
     return choice
 
 
-#DISPLAY UNIQUE BRANCHES
+#DISPLAY UNIQUE PARKS
 #-----------------------
-def unique_branches(reviews):
-    branches = []
+def unique_parks(reviews):
+    parks = []
     for review in reviews:
-        branch = review[-1]
-        # Populate unique branches
-        if branch not in branches:
-            branches.append(branch)
+        park = review[-1]
+        # Populate unique parks
+        if park not in parks:
+            parks.append(park)
 
 
-    #Assigning character for the branch and converting the list to dictionary
+    #Assigning character for the park and converting the list to dictionary
     char_num = ord('A') #Starting character A (ASCII character value)
-    for n in branches:
-        BRANCHES_OPTIONS[chr(char_num)] = n
+    for n in parks:
+        PARKS_OPTIONS[chr(char_num)] = n
         char_num += 1
-    return BRANCHES_OPTIONS
+    return PARKS_OPTIONS
 
 
 ##INPUT VALIDATIONS MESSAGE OUTPUT
@@ -125,49 +125,49 @@ def year(reviews):
 #CLASS FOR THE REPORTS
 #---------------------
 class Reports:
-    def __init__(self, year, branch, location):
+    def __init__(self, year, park, location):
         self.year = year
-        self.branch = branch
+        self.park = park
         self.location = location
         self.header, self.reviews = process.read_csv_rows()
 
     #See all the reviews for a specific park.
-    def reviews_by_branch(self):
+    def reviews_by_park(self):
         for review in self.reviews:
-            branch = review[-1]
+            park = review[-1]
 
-            #Only print reviews for the specific branch.
-            if branch == self.branch:
+            #Only print reviews for the specific park.
+            if park == self.park:
                 print(review)
 
-    #See number of reviews for a specific branch and location.
-    def number_of_reviews_by_branch_location(self):
+    #See number of reviews for a specific park and location.
+    def number_of_reviews_by_park_location(self):
         No_of_reviews = 0
         for review in self.reviews:
-            branch = review[-1]
+            park = review[-1]
             location = review[-2].lower()
 
-            #Only print reviews when both location and branch match.
-            if branch == self.branch and location == self.location:
+            #Only print reviews when both location and park match.
+            if park == self.park and location == self.location:
                 No_of_reviews += 1
 
-        print(f"Branch: {self.branch.replace("_", " ")}\nNumber of Reviews: {No_of_reviews} Reviews\n")
+        print(f"park: {self.park.replace("_", " ")}\nNumber of Reviews: {No_of_reviews} Reviews\n")
 
     ##See number of reviews for a specific park and year.
-    def reviews_by_branch_year(self):
+    def reviews_by_park_year(self):
         sum_rating = 0
         number_of_ratings = 0
         for review in self.reviews:
-            branch = review[-1]
+            park = review[-1]
             year_of_review = review[-3].split("-")[0]
             ratings = int(review[1])
 
-            #Only print reviews when both year and branch match
-            if branch == self.branch and year_of_review == self.year:
+            #Only print reviews when both year and park match
+            if park == self.park and year_of_review == self.year:
                  sum_rating += ratings
                  number_of_ratings += 1
         average_rating = sum_rating / number_of_ratings
-        print(f"Branch: {self.branch.replace("_", " ")}\nAverage Rating: {average_rating:.2f} Ratings\n")
+        print(f"park: {self.park.replace("_", " ")}\nAverage Rating: {average_rating:.2f} Ratings\n")
 
 
 

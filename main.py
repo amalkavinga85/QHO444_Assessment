@@ -14,14 +14,14 @@ def application():
     process.display_load_complete(len(reviews))
 
     #Populate unique ranches in empty BRANCHES_OPTIONS dictionary.
-    tui.unique_branches(reviews)
+    tui.unique_parks(reviews)
 
     while True:
         #Main menu options and returning the user selected option
         choice = tui.user_selection(tui.MAIN_MENU_OPTIONS)
 
-        # Collect branch option (A, B, C)
-        list_of_branches = tui.BRANCHES_OPTIONS.keys()
+        # Collect park option (A, B, C)
+        list_of_parks = tui.PARKS_OPTIONS.keys()
         # ---------------------------------------------
 
                 #Below code will execute the application based on the selected menu option by user.
@@ -33,44 +33,44 @@ def application():
 
             if choice == 'A': #"A": "View Reviews by Branch(park)"
                 #Passing full menu to get selected option (A or B ...)
-                choice = tui.user_selection(tui.BRANCHES_OPTIONS)
+                choice = tui.user_selection(tui.PARKS_OPTIONS)
 
                 #Checking if selected choice in the options or not
-                for selected in list_of_branches:
+                for selected in list_of_parks:
                     if choice == selected:
-                        branch = tui.BRANCHES_OPTIONS[choice]
-                        report = Reports(year="", branch=branch, location="")
+                        park = tui.PARKS_OPTIONS[choice]
+                        report = Reports(year="", park=park, location="")
 
-                        # execute class method to run report by branch
-                        report.reviews_by_branch()
+                        # execute class method to run report by park
+                        report.reviews_by_park()
                         print()
 
             elif choice == "B": #Number of Reviews by Park and Reviewer Location
-                choice = tui.user_selection(tui.BRANCHES_OPTIONS)
+                choice = tui.user_selection(tui.PARKS_OPTIONS)
                 # Checking if selected choice in the options or not
-                for selected in list_of_branches:
+                for selected in list_of_parks:
 
                     if choice == selected:
-                        branch = tui.BRANCHES_OPTIONS[choice]
+                        park = tui.PARKS_OPTIONS[choice]
                         location = tui.location_input(reviews)
-                        report = Reports(year="", branch=branch, location=location)
+                        report = Reports(year="", park=park, location=location)
 
-                        #Execute class method to run report by branch and location
-                        report.number_of_reviews_by_branch_location()
+                        #Execute class method to run report by park and location
+                        report.number_of_reviews_by_park_location()
                         print()
 
             elif choice == "C": #Average Score per year by Park
-                choice = tui.user_selection(tui.BRANCHES_OPTIONS)
+                choice = tui.user_selection(tui.PARKS_OPTIONS)
                 #Checking if selected choice in the options or not.
-                for selected in list_of_branches:
+                for selected in list_of_parks:
 
                     if choice == selected:
-                        branch = tui.BRANCHES_OPTIONS[choice]
+                        park = tui.PARKS_OPTIONS[choice]
                         year = tui.year(reviews)
-                        report = Reports(year=year, branch=branch, location="")
+                        report = Reports(year=year, park=park, location="")
 
-                        #Execute class method to run report by branch and year.
-                        report.reviews_by_branch_year()
+                        #Execute class method to run report by park and year.
+                        report.reviews_by_park_year()
                         print()
 
             elif choice == "D":  #Average Score per Park by Reviewer Location
@@ -83,14 +83,14 @@ def application():
 
             if choice == 'A': #Most reviewed Parks
                 reviews = VisualizingData(header=header, reviews=reviews)
-                reviews.reviews_per_branch()
+                reviews.reviews_per_park()
 
             elif choice == 'B': #Park Ranking by Nationality
-                #User input for the branch
-                choice = tui.user_selection(tui.BRANCHES_OPTIONS)
-                for selected in list_of_branches:
+                #User input for the park
+                choice = tui.user_selection(tui.PARKS_OPTIONS)
+                for selected in list_of_parks:
                     if choice == selected:
-                        branch = tui.BRANCHES_OPTIONS[choice]
+                        park = tui.PARKS_OPTIONS[choice]
 
 
 
