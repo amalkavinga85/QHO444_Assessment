@@ -1,14 +1,9 @@
-from pip._internal import locations
-
 import process
 import tui
 from tui import Reports
-import sys
-
 # import visual
 
-print(sys.version)
-########################### MAIN APPLICATION ##############################
+### MAIN APPLICATION ###
 def application():
 
     #Displaying menu title at the beginning of the application.
@@ -33,7 +28,7 @@ def application():
 
             list_of_branches = tui.BRANCHES_OPTIONS.keys() #Collect branch option (A, B, C)
 
-            if choice == 'A': #"A": "View Reviews by Park"
+            if choice == 'A': #"A": "View Reviews by Branch(park)"
                 #Passing full menu to get selected option (A or B ...)
                 choice = tui.user_selection(tui.BRANCHES_OPTIONS)
                 print(choice)
@@ -43,20 +38,37 @@ def application():
                     if choice == selected:
                         branch = tui.BRANCHES_OPTIONS[choice]
                         report = Reports(year="", branch=branch, location="")
+
                         # execute class method to run report by branch
                         report.reviews_by_branch()
                         print()
 
-            elif choice == "B":
+            elif choice == "B": #Number of Reviews by Park and Reviewer Location
                 choice = tui.user_selection(tui.BRANCHES_OPTIONS)
-                for selected in list_of_branches: #Checking if selected choice in the options or not.
+                # Checking if selected choice in the options or not.
+                for selected in list_of_branches:
 
                     if choice == selected:
                         branch = tui.BRANCHES_OPTIONS[choice]
                         location = tui.location_input(reviews)
                         report = Reports(year="", branch=branch, location=location)
+
                         #Execute class method to run report by branch and location.
                         report.number_of_reviews_by_branch_location()
+                        print()
+
+            elif choice == "C": #Average Score per year by Park
+                choice = tui.user_selection(tui.BRANCHES_OPTIONS)
+                #Checking if selected choice in the options or not.
+                for selected in list_of_branches:
+
+                    if choice == selected:
+                        branch = tui.BRANCHES_OPTIONS[choice]
+                        year = tui.year(reviews)
+                        report = Reports(year=year, branch=branch, location="")
+
+                        #Execute class method to run report by branch and year.
+                        report.reviews_by_branch_year()
                         print()
 
 

@@ -111,6 +111,16 @@ def location_input(reviews):
                 return location
         print("Please enter correct location!, try again.\n")
 
+def year(reviews):
+    print("Please type the year: ")
+
+    while True:
+        year = input("Year: ").strip()
+        for review in reviews:
+            if year in review[-3].split("-")[0]:
+                return year
+        print("Please enter year correctly!, try again.\n")
+
 
 #CLASS FOR THE REPORTS
 #---------------------
@@ -121,32 +131,43 @@ class Reports:
         self.location = location
         self.header, self.reviews = process.read_csv_rows()
 
+    #See all the reviews for a specific park.
     def reviews_by_branch(self):
         for review in self.reviews:
             branch = review[-1]
+
+            #Only print reviews for the specific branch.
             if branch == self.branch:
                 print(review)
 
+    #See number of reviews for a specific branch and location.
     def number_of_reviews_by_branch_location(self):
         No_of_reviews = 0
         for review in self.reviews:
             branch = review[-1]
             location = review[-2].lower()
-            #Only print reviews when both location and branch match
+
+            #Only print reviews when both location and branch match.
             if branch == self.branch and location == self.location:
                 No_of_reviews += 1
 
-        print(f"Branch: {branch.replace("_", " ")}\nNumber of Reviews: {No_of_reviews} Reviews\n")
+        print(f"Branch: {self.branch.replace("_", " ")}\nNumber of Reviews: {No_of_reviews} Reviews\n")
 
-    def reviews_by_branch_location(self):
-        print(self.header)
+    ##See number of reviews for a specific park and year.
+    def reviews_by_branch_year(self):
+        sum_rating = 0
+        number_of_ratings = 0
         for review in self.reviews:
             branch = review[-1]
-            location = review[-2].lower()
-            #Only print reviews when both location and branch match
-            if branch == self.branch and location == self.location:
-                 print(review)
+            year = review[-3].split("-")[0]
+            ratings = int(review[1])
 
+            #Only print reviews when both year and branch match
+            if branch == self.branch and year == self.year:
+                 sum_rating += ratings
+                 number_of_ratings += 1
+        average_rating = sum_rating / number_of_ratings
+        print(f"Branch: {self.branch.replace("_", " ")}\nAverage Rating: {average_rating:.2f} Ratings\n")
 
 
 
