@@ -78,11 +78,10 @@ def unique_parks(reviews):
         if park not in parks:
             parks.append(park)
 
-
     #Assigning character for the park and converting the list to dictionary
     char_num = ord('A') #Starting character A (ASCII character value)
-    for n in parks:
-        PARKS_OPTIONS[chr(char_num)] = n
+    for park in parks:
+        PARKS_OPTIONS[chr(char_num)] = park
         char_num += 1
     return PARKS_OPTIONS
 

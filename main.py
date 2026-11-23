@@ -1,7 +1,8 @@
 import process
 import tui
 from tui import Reports
-from visual import VisualizingData
+from visual import *
+
 
 ### MAIN APPLICATION ###
 def application():
@@ -24,14 +25,18 @@ def application():
         list_of_parks = tui.PARKS_OPTIONS.keys()
         # ---------------------------------------------
 
-                #Below code will execute the application based on the selected menu option by user.
+        #Below code will execute the application based on the selected menu option by user.
         #-----------------------------------------------------------------------------
+
         ## OPTION-A - View Data selection
+        #--------------------------------
         if choice == "A":
             # Sub-menu selection for view data
             choice = tui.user_selection(tui.SUB_MENU_OPTION_A)
 
-            if choice == 'A': #"A": "View Reviews by Branch(park)"
+            # "A": "View Reviews by Branch(park)"
+            #------------------------------------
+            if choice == 'A':
                 #Passing full menu to get selected option (A or B ...)
                 choice = tui.user_selection(tui.PARKS_OPTIONS)
 
@@ -45,7 +50,9 @@ def application():
                         report.reviews_by_park()
                         print()
 
-            elif choice == "B": #Number of Reviews by Park and Reviewer Location
+            # Number of Reviews by Park and Reviewer Location
+            #------------------------------------------------
+            elif choice == "B":
                 choice = tui.user_selection(tui.PARKS_OPTIONS)
                 # Checking if selected choice in the options or not
                 for selected in list_of_parks:
@@ -59,7 +66,9 @@ def application():
                         report.number_of_reviews_by_park_location()
                         print()
 
-            elif choice == "C": #Average Score per year by Park
+            #Average Score per year by Park
+            #-------------------------------
+            elif choice == "C":
                 choice = tui.user_selection(tui.PARKS_OPTIONS)
                 #Checking if selected choice in the options or not.
                 for selected in list_of_parks:
@@ -73,28 +82,45 @@ def application():
                         report.reviews_by_park_year()
                         print()
 
-            elif choice == "D":  #Average Score per Park by Reviewer Location
+            #Average Score per Park by Reviewer Location
+            #--------------------------------------------
+            elif choice == "D":
                 pass
 
         ##OPTION-B - Visualize Data
+        #--------------------------
         elif choice == "B": #Visualize Data
             # Sub-menu selection for view data
             choice = tui.user_selection(tui.SUB_MENU_OPTION_B)
 
+            #Most reviewed Parks
+            #-------------------
             if choice == 'A': #Most reviewed Parks
-                reviews = VisualizingData(header=header, reviews=reviews)
-                reviews.reviews_per_park()
+                labels, data = reviews_per_park(reviews)
+                pie_chart = VisualizingData(labels=labels, data=data)
+                pie_chart.reviews_per_park()
+                print()
 
-            elif choice == 'B': #Park Ranking by Nationality
+            #Park Ranking by Nationality
+            #---------------------------
+            elif choice == 'B':
                 #User input for the park
                 choice = tui.user_selection(tui.PARKS_OPTIONS)
                 for selected in list_of_parks:
                     if choice == selected:
                         park = tui.PARKS_OPTIONS[choice]
 
+                        #Filtering data according the park
+                        filtered_reviews = reviews_for_specific_park(park=park, reviews=reviews)
+
+                        #Passing filtered data to the function to calculate avg per location
+                        reviews_park_location(filtered_reviews)
+
+                        print()
 
 
         ##OPTION- X - Exit the program
+        #-----------------------------
         elif choice == "X": #Exit from the menu
             break
 
