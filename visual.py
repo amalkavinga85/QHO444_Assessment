@@ -118,7 +118,7 @@ class VisualizingData:
 
     def reviews_per_park_location(self):
 
-        title = f"AVERAGE REVIEWS PER {self.park.upper().replace("_", " ")} LOCATIONS - "
+        title = f"AVERAGE REVIEWS PER LOCATIONS - {self.park.upper().replace("_", " ")} "
         x = self.labels
         y = self.data
         plt.figure(figsize=(10, 6))

@@ -4,8 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="45453979-efdb-49b1-bfc0-18e473c66b4f" name="Changes" comment="class method has been added for the bar chart, C-12 done, make some adjustment on the charts">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="45453979-efdb-49b1-bfc0-18e473c66b4f" name="Changes" comment="make some changes on pie chart and all chart titles">
       <change beforePath="$PROJECT_DIR$/visual.py" beforeDir="false" afterPath="$PROJECT_DIR$/visual.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -37,61 +36,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000942502643" />
-      <entry key="S5" value="1.0038880137509558" />
-      <entry key="S10" value="1.0630614927499809" />
-      <entry key="S30" value="1.82484696655751" />
-      <entry key="S60" value="4.23245723765539" />
-      <entry key="M2" value="8.82968318984409" />
-      <entry key="M5" value="17.61698855623775" />
-      <entry key="M10" value="29.67486452609684" />
-      <entry key="M15" value="42.725447321849245" />
-      <entry key="M30" value="83.83051160399091" />
-      <entry key="H1" value="162.15332273454453" />
-      <entry key="H2" value="292.3822676081055" />
-      <entry key="H4" value="506.4773167988194" />
-      <entry key="D1" value="1505.3439809914073" />
-      <entry key="W1" value="2036.7257712336177" />
+      <entry key="MS100" value="1.000411360573897" />
+      <entry key="MS500" value="1.3547937429513988" />
+      <entry key="S2" value="3.3379673512049104" />
+      <entry key="S5" value="6.420327175162458" />
+      <entry key="S10" value="9.284435112092854" />
+      <entry key="S30" value="12.640935487529303" />
+      <entry key="S60" value="14.220716615016418" />
+      <entry key="M2" value="17.341137039445705" />
+      <entry key="M5" value="26.164118197671048" />
+      <entry key="M10" value="38.76898889158676" />
+      <entry key="M15" value="51.89856082549209" />
+      <entry key="M30" value="92.95422880971964" />
+      <entry key="H1" value="171.38934273218314" />
+      <entry key="H2" value="302.1480390828147" />
+      <entry key="H4" value="516.9275596457725" />
+      <entry key="D1" value="1518.0835780447512" />
+      <entry key="W1" value="2051.288634618857" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.3556845836419863E-75" />
-      <entry key="S2" value="2.406829263208697E-19" />
-      <entry key="S5" value="3.569259410869137E-8" />
-      <entry key="S10" value="1.8892483719376801E-4" />
-      <entry key="S30" value="0.05738132737063928" />
-      <entry key="S60" value="0.24054209702471865" />
-      <entry key="M2" value="0.5210837455753959" />
-      <entry key="M5" value="1.019853533152629" />
-      <entry key="M10" value="1.5785786884404778" />
-      <entry key="M15" value="2.1267564204434724" />
-      <entry key="M30" value="4.065499921632638" />
-      <entry key="H1" value="9.330854940602215" />
-      <entry key="H2" value="20.611631538807327" />
-      <entry key="H4" value="40.74139789954256" />
-      <entry key="D1" value="132.55715226024418" />
-      <entry key="W1" value="179.9728081312531" />
+      <entry key="MS500" value="6.304936492404966E-188" />
+      <entry key="S2" value="1.5846019247330244E-47" />
+      <entry key="S5" value="1.905320637907687E-19" />
+      <entry key="S10" value="4.364997867018614E-10" />
+      <entry key="S30" value="7.585815051770981E-4" />
+      <entry key="S60" value="0.027657118001554785" />
+      <entry key="M2" value="0.17669141191789875" />
+      <entry key="M5" value="0.6616997503084053" />
+      <entry key="M10" value="1.271533534163045" />
+      <entry key="M15" value="1.8411625866267154" />
+      <entry key="M30" value="3.7826934841766167" />
+      <entry key="H1" value="9.00046681556367" />
+      <entry key="H2" value="20.243433196429212" />
+      <entry key="H4" value="40.37586368805972" />
+      <entry key="D1" value="132.3581887358317" />
+      <entry key="W1" value="179.93419289542243" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9012504626108302" />
-      <entry key="MS500" value="0.9794202975869268" />
-      <entry key="S2" value="0.9948158237672118" />
-      <entry key="S5" value="1.0018037607865136" />
-      <entry key="S10" value="1.0621229707895594" />
-      <entry key="S30" value="1.8731675709346256" />
-      <entry key="S60" value="4.445800152057823" />
-      <entry key="M2" value="9.315398000296705" />
-      <entry key="M5" value="18.60986489806015" />
-      <entry key="M10" value="31.232154419684935" />
-      <entry key="M15" value="44.831798503207" />
-      <entry key="M30" value="87.8739223561901" />
-      <entry key="H1" value="171.45866543165255" />
-      <entry key="H2" value="312.9672142174382" />
-      <entry key="H4" value="547.1938817337829" />
-      <entry key="D1" value="1637.8896385123758" />
-      <entry key="W1" value="2216.696434388996" />
+      <entry key="MS100" value="0.9730576798746658" />
+      <entry key="MS500" value="1.3473370227082893" />
+      <entry key="S2" value="3.333064378537562" />
+      <entry key="S5" value="6.416520487044197" />
+      <entry key="S10" value="9.28167025650371" />
+      <entry key="S30" value="12.640315397740807" />
+      <entry key="S60" value="14.244560109336714" />
+      <entry key="M2" value="17.505476608763907" />
+      <entry key="M5" value="26.80816718645151" />
+      <entry key="M10" value="40.023300051080014" />
+      <entry key="M15" value="53.722008557160144" />
+      <entry key="M30" value="96.71634474887459" />
+      <entry key="H1" value="180.36518814903556" />
+      <entry key="H2" value="322.36525778639515" />
+      <entry key="H4" value="557.2788100444733" />
+      <entry key="D1" value="1650.4302887730664" />
+      <entry key="W1" value="2231.220682924139" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -189,7 +188,7 @@
       <workItem from="1795299505644" duration="660000" />
       <workItem from="1795304428261" duration="4160000" />
       <workItem from="1795353849851" duration="31708000" />
-      <workItem from="1795454370907" duration="9972000" />
+      <workItem from="1795454370907" duration="10076000" />
     </task>
     <task id="LOCAL-00002" summary="menu options are added to the code">
       <option name="closed" value="true" />
@@ -327,7 +326,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795463109976</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="make some changes on pie chart and all chart titles">
+      <option name="closed" value="true" />
+      <created>1795464384186</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1795464384186</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -350,7 +357,8 @@
     <MESSAGE value="new class for the charts, C-11 done" />
     <MESSAGE value="class method has been added for the bar chart, C-12 done" />
     <MESSAGE value="class method has been added for the bar chart, C-12 done, make some adjustment on the charts" />
-    <option name="LAST_COMMIT_MESSAGE" value="class method has been added for the bar chart, C-12 done, make some adjustment on the charts" />
+    <MESSAGE value="make some changes on pie chart and all chart titles" />
+    <option name="LAST_COMMIT_MESSAGE" value="make some changes on pie chart and all chart titles" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
