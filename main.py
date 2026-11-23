@@ -97,7 +97,7 @@ def application():
             #-------------------
             if choice == 'A': #Most reviewed Parks
                 labels, data = reviews_per_park(reviews)
-                pie_chart = VisualizingData(labels=labels, data=data)
+                pie_chart = VisualizingData(labels=labels, data=data, park="")
                 pie_chart.reviews_per_park()
                 print()
 
@@ -112,9 +112,10 @@ def application():
 
                         #Filtering data according the park
                         filtered_reviews = reviews_for_specific_park(park=park, reviews=reviews)
-
                         #Passing filtered data to the function to calculate avg per location
-                        reviews_park_location(filtered_reviews)
+                        labels, data = reviews_park_location(filtered_reviews)
+                        bar_chart = VisualizingData(labels=labels, data=data, park=park)
+                        bar_chart.reviews_per_park_location()
 
                         print()
 

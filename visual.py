@@ -17,6 +17,7 @@ def reviews_per_park(reviews):
         for row in reviews:
             if row[-1] == park:
                 total_reviews += int(row[1])
+
         # Adding total reviews per park to the dictionary
         total_reviews_park[park.replace("_", " ")] = total_reviews
 
@@ -28,13 +29,14 @@ def reviews_per_park(reviews):
 
 
 def reviews_for_specific_park(park, reviews):
+    #Filtering data based on user selected park
     park_reviews = []
     for row in reviews:
         if row[-1] == park:
             park_reviews.append(row)
-
-
     return park_reviews
+
+
 def reviews_park_location(filtered_data):
     locations = []
     # Creating list for the all the unique locations
@@ -42,8 +44,6 @@ def reviews_park_location(filtered_data):
         location = review[-2]
         if location not in locations:
             locations.append(location)
-
-    print(len(locations))
 
     # Reviews per park and location
     avg_reviews_location = {}
@@ -62,26 +62,47 @@ def reviews_park_location(filtered_data):
 
     # Sorting reviews descending order
     sorted_averages = dict(sorted(avg_reviews_location.items(), key=lambda x: x[1], reverse=True)[:10])
-    print(sorted_averages)
 
+    # labels and data to generate the chart
+    labels = list(sorted_averages.keys())
+    data = list(sorted_averages.values())
+
+    return labels, data
 
 class VisualizingData:
-    def __init__(self, labels, data):
+    def __init__(self, labels, data, park):
         self.labels = labels
         self.data = data
+        self.park = park
 
     def reviews_per_park(self):
-        #Chart heading
+        plt.figure(figsize=(8, 6))
+        plt.pie(self.data, labels=self.labels, shadow=True, autopct="%1.1f%%", startangle=90)
+
         title = "REVIEWS PER PARK"
         text = (len(title)- 4) * "="
         plt.title(f"{title}\n{text}")
-        plt.pie(self.data , labels=self.labels, shadow=True)
         plt.legend(self.labels)
 
+        plt.tight_layout()
         plt.show()
 
+    def reviews_per_park_location(self):
 
+        title = f"REVIEWS PER PARK LOCATION - {self.park.upper().replace("_", " ")}"
+        x = self.labels
+        y = self.data
+        plt.figure(figsize=(10, 6))
+        bars = plt.bar(x, y)
 
+        plt.title(f"{title}")
+        plt.xlabel("Locations")
+        plt.ylabel("Average Reviews")
+        plt.xticks(rotation=90)
+        plt.bar_label(bars, fmt="%.2f", label_type="center", color="white")
+
+        plt.tight_layout()
+        plt.show()
 
 
 
