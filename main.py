@@ -135,11 +135,11 @@ def application():
                         filtered_reviews = reviews_for_specific_park(park=park, reviews=reviews)
 
                         # Passing filtered data to the function per month (ignoring the year)
-                        label, data = reviews_per_park_month(filtered_reviews)
+                        labels, data = reviews_per_park_month(filtered_reviews)
 
                         #Plotting data in bar chart
                         bar_chart = VisualizingData(labels=labels, data=data, park=park)
-                        bar_chart.reviews_per_park_location()
+                        bar_chart.reviews_per_park_month()
                         print()
 
 
