@@ -105,19 +105,20 @@ class VisualizingData:
         self.park = park
 
     def reviews_per_park(self):
-        title = "REVIEWS PER PARK"
-        text = (len(title) - 4) * "="
+        title = "NUMBER OF REVIEWS FOR EACH PARK"
         plt.figure(figsize=(8, 6))
-        plt.pie(self.data, labels=self.labels, shadow=True, autopct="%1.1f%%", startangle=90)
+        new_labels = [f'{l} [{s}]' for l, s in zip(self.labels, self.data)]
 
-        plt.title(f"{title}\n{text}")
+        plt.pie(self.data, labels=new_labels, shadow=True, autopct="%0.2f%%", startangle=90)
+
+        plt.title(title)
         plt.legend(self.labels)
         plt.tight_layout()
         plt.show()
 
     def reviews_per_park_location(self):
 
-        title = f"REVIEWS PER PARK BY LOCATION - {self.park.upper().replace("_", " ")}"
+        title = f"AVERAGE REVIEWS PER {self.park.upper().replace("_", " ")} LOCATIONS - "
         x = self.labels
         y = self.data
         plt.figure(figsize=(10, 6))
@@ -126,13 +127,13 @@ class VisualizingData:
         plt.title(f"{title}")
         plt.xlabel("Locations")
         plt.ylabel("Average Reviews")
-        plt.xticks(rotation=90)
+        plt.xticks(rotation=45)
         plt.bar_label(bars, fmt="%.2f", label_type="center", color="white")
         plt.tight_layout()
         plt.show()
 
     def reviews_per_park_month(self):
-        title = f"REVIEWS PER PARK BY MONTH - {self.park.upper().replace("_", " ")}"
+        title = f"AVERAGE REVIEWS PER MONTH FOR THE {self.park.upper().replace("_", " ")}"
         x = self.labels
         y = self.data
         plt.figure(figsize=(12, 8))
