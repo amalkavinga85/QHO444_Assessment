@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import tui
 
 def reviews_per_park(reviews):
     #All the parks
@@ -21,7 +22,7 @@ def reviews_per_park(reviews):
         # Adding total reviews per park to the dictionary
         total_reviews_park[park.replace("_", " ")] = total_reviews
 
-    #labels and data to generate the chart
+    #Labels and Data for the graph
     labels = list(total_reviews_park.keys())
     data = list(total_reviews_park.values())
 
@@ -63,12 +64,39 @@ def reviews_park_location(filtered_data):
     # Sorting reviews descending order
     sorted_averages = dict(sorted(avg_reviews_location.items(), key=lambda x: x[1], reverse=True)[:10])
 
-    # labels and data to generate the chart
+    #Labels and Data for the graph
     labels = list(sorted_averages.keys())
     data = list(sorted_averages.values())
 
     return labels, data
 
+
+def reviews_per_park_month(filtered_data):
+    reviews_by_month = {}
+
+    for month_no, month_name in tui.MONTHS.items():
+
+        total_reviews = 0
+        number_of_reviews = 0
+        for row in filtered_data:
+            #Excluding missing values in month column
+            if row[2] != "missing":
+                #Month value from the filtered data by park
+                if int(row[2].split("-")[1]) == month_no:
+                    total_reviews += float(row[1])
+                    number_of_reviews += 1
+
+        average = total_reviews / number_of_reviews
+        reviews_by_month[month_name[:3]] = round(average, 2)
+
+    #Labels and Data for the graph
+    label = list(reviews_by_month.keys())
+    data = list(reviews_by_month.values())
+    return labels, data
+
+
+#VISUALIZING DATA ACCORDING TO THE MENU CHOICE
+#---------------------------------------------
 class VisualizingData:
     def __init__(self, labels, data, park):
         self.labels = labels
@@ -89,7 +117,7 @@ class VisualizingData:
 
     def reviews_per_park_location(self):
 
-        title = f"REVIEWS PER PARK LOCATION - {self.park.upper().replace("_", " ")}"
+        title = f"REVIEWS PER PARK BY LOCATION - {self.park.upper().replace("_", " ")}"
         x = self.labels
         y = self.data
         plt.figure(figsize=(10, 6))
@@ -103,6 +131,22 @@ class VisualizingData:
 
         plt.tight_layout()
         plt.show()
+
+        def reviews_per_park_month(self):
+            title = f"REVIEWS PER PARK BY MONTH - {self.park.upper().replace("_", " ")}"
+            x = self.labels
+            y = self.data
+            plt.figure(figsize=(10, 6))
+            bars = plt.bar(x, y)
+
+            plt.title(f"{title}")
+            plt.xlabel("Months")
+            plt.ylabel("Average Reviews")
+            plt.xticks(rotation=0)
+            plt.bar_label(bars, fmt="%.2f", label_type="center", color="white", barcolor="green")
+
+            plt.tight_layout()
+            plt.show()
 
 
 

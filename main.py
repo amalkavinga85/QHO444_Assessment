@@ -23,10 +23,10 @@ def application():
 
         # Collect park option (A, B, C)
         list_of_parks = tui.PARKS_OPTIONS.keys()
-        # ---------------------------------------------
 
-        #Below code will execute the application based on the selected menu option by user.
-        #-----------------------------------------------------------------------------
+#-----------------------------------------------------------------------------------#
+# Below code will execute the application based on the selected menu option by user #
+#-----------------------------------------------------------------------------------#
 
         ## OPTION-A - View Data selection
         #--------------------------------
@@ -97,6 +97,7 @@ def application():
             #-------------------
             if choice == 'A': #Most reviewed Parks
                 labels, data = reviews_per_park(reviews)
+                # Plotting data in pie chart
                 pie_chart = VisualizingData(labels=labels, data=data, park="")
                 pie_chart.reviews_per_park()
                 print()
@@ -112,11 +113,33 @@ def application():
 
                         #Filtering data according the park
                         filtered_reviews = reviews_for_specific_park(park=park, reviews=reviews)
+
                         #Passing filtered data to the function to calculate avg per location
                         labels, data = reviews_park_location(filtered_reviews)
+
+                        # Plotting data in bar chart
                         bar_chart = VisualizingData(labels=labels, data=data, park=park)
                         bar_chart.reviews_per_park_location()
+                        print()
 
+            #Most Popular Month by Park
+            # --------------------------
+            elif choice == 'C':
+                # User input for the park
+                choice = tui.user_selection(tui.PARKS_OPTIONS)
+                for selected in list_of_parks:
+                    if choice == selected:
+                        park = tui.PARKS_OPTIONS[choice]
+
+                        # Filtering data according the park
+                        filtered_reviews = reviews_for_specific_park(park=park, reviews=reviews)
+
+                        # Passing filtered data to the function per month (ignoring the year)
+                        label, data = reviews_per_park_month(filtered_reviews)
+
+                        #Plotting data in bar chart
+                        bar_chart = VisualizingData(labels=labels, data=data, park=park)
+                        bar_chart.reviews_per_park_location()
                         print()
 
 
