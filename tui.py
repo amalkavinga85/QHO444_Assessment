@@ -191,11 +191,11 @@ def reviews_location_park(reviews):
         for key, value in average_by_park.items():
             #Create a table with the data
             print(
-            f"|{"-" * 48}|\n| {key}{" " * (47 - len(key))}|\n|{"-" * 48}|")
+            f"|{"-" * 48}|\n| {key}{" " * (35 - len(key))}|  Average  |\n|{"-" * 48}|")
             for x in value:
                 location = x['location']
                 average = x['average']
-                print(f"| {location}{"-" * (35 - len(location))}| {average}{" " * (10 - len(str(average)))}|")
+                print(f"| {location}{"-" * (35 - len(location))}|{" " * (10 - len(str(average)))}{average} |")
             print(f"|{"-" * 48}|\n")
 
 

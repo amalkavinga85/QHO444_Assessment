@@ -3,7 +3,6 @@ import tui
 from tui import Reports
 from visual import *
 
-
 ### MAIN APPLICATION ###
 def application():
 
@@ -21,7 +20,7 @@ def application():
         #Main menu options and returning the user selected option
         choice = tui.user_selection(tui.MAIN_MENU_OPTIONS)
 
-        # Collect park option (A, B, C)
+        # Collect park options (A, B, C)
         list_of_parks = tui.PARKS_OPTIONS.keys()
 
         #-----------------------------------------------------------------------------------#
@@ -86,9 +85,6 @@ def application():
             #--------------------------------------------
             elif choice == "D":
                 tui.reviews_location_park(reviews)
-                # print(park_reviews_location.keys())
-
-
 
 
         ##OPTION-B - Visualize Data
@@ -146,6 +142,10 @@ def application():
                         bar_chart.reviews_per_park_month()
                         print()
 
+        ##OPTION- C - Export data (CSV, TXT, JSON)
+        # -----------------------------
+        elif choice == "C":  # Exporting data to a file
+            pass
 
         ##OPTION- X - Exit the program
         #-----------------------------
