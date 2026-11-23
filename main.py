@@ -24,9 +24,9 @@ def application():
         # Collect park option (A, B, C)
         list_of_parks = tui.PARKS_OPTIONS.keys()
 
-#-----------------------------------------------------------------------------------#
-# Below code will execute the application based on the selected menu option by user #
-#-----------------------------------------------------------------------------------#
+        #-----------------------------------------------------------------------------------#
+        # Below code will execute the application based on the selected menu option by user #
+        #-----------------------------------------------------------------------------------#
 
         ## OPTION-A - View Data selection
         #--------------------------------
@@ -85,7 +85,11 @@ def application():
             #Average Score per Park by Reviewer Location
             #--------------------------------------------
             elif choice == "D":
-                pass
+                tui.reviews_location_park(reviews)
+                # print(park_reviews_location.keys())
+
+
+
 
         ##OPTION-B - Visualize Data
         #--------------------------

@@ -1,4 +1,5 @@
 import process
+import visual
 
 TITLE= "Disneyland Review Analyser"
 
@@ -34,7 +35,6 @@ MONTHS = {
     11: "November",
     12: "December",
 }
-
 
 
 #TITLE OF THE APPLICATION
@@ -88,15 +88,16 @@ def user_selection(menu):
 #-----------------------
 def unique_parks(reviews):
     parks = []
+    # parks = list(set(reviews[-1]))
     for review in reviews:
-        park = review[-1]
-        # Populate unique parks
-        if park not in parks:
-            parks.append(park)
+        parks.append(review[-1])
+
+    #Create list of unique parks
+    unique_parks = list(set(parks))
 
     #Assigning character for the park and converting the list to dictionary
     char_num = ord('A') #Starting character A (ASCII character value)
-    for park in parks:
+    for park in unique_parks:
         PARKS_OPTIONS[chr(char_num)] = park
         char_num += 1
     return PARKS_OPTIONS
@@ -126,6 +127,8 @@ def location_input(reviews):
                 return location
         print("Please enter correct location!, try again.\n")
 
+
+#Collecting user input for the year
 def year(reviews):
     print("Please type the year: ")
 
@@ -135,6 +138,65 @@ def year(reviews):
             if year_of_review in review[-3].split("-")[0]:
                 return year_of_review
         print("Please enter year correctly!, try again.\n")
+
+
+def reviews_location_park(reviews):
+    #List of unique parks
+    unique_parks = PARKS_OPTIONS.values()
+
+    #Going through each park
+    for park in unique_parks:
+        # -------------------
+        average_by_park = {} # to hold the dicts for location, averages by park
+        # -------------------
+
+        #Filtering out reviews by the park
+        reviews_by_park = visual.reviews_for_specific_park(park, reviews)
+
+        #List of unique locations
+        locations = []
+        for review in reviews_by_park:
+            locations.append(review[-2])
+
+        #creating list of unique locations to use in the loop
+        unique_locations = list(set(locations))
+
+        #-----------------
+        all_locations = [] # to hold the dict pairs of location, average
+        #-----------------
+
+        #Iterate through each location
+        for location in unique_locations:
+
+            # Variables for the calculation
+            total_reviews = 0
+            number_of_reviews = 0
+
+            #Iterating through each review and totaling reviews to calculate average per location
+            for review in reviews_by_park:
+                if location == review[-2]:
+                    total_reviews += int(review[1])
+                    number_of_reviews += 1
+
+            average = total_reviews / number_of_reviews
+
+            #Creating dict for each location and average
+            location_dict = {"location" : location, "average" : round(average, 2)}
+            #Creating a list to collect all location, average per parks
+            all_locations.append(location_dict)
+
+        #Adding all the averages per location to the related park
+        average_by_park[park] = all_locations
+
+        for key, value in average_by_park.items():
+            #Create a table with the data
+            print(
+            f"|{"-" * 48}|\n| {key}{" " * (47 - len(key))}|\n|{"-" * 48}|")
+            for x in value:
+                location = x['location']
+                average = x['average']
+                print(f"| {location}{"-" * (35 - len(location))}| {average}{" " * (10 - len(str(average)))}|")
+            print(f"|{"-" * 48}|\n")
 
 
 #CLASS FOR THE REPORTS
