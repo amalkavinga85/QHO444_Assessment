@@ -37,8 +37,8 @@ MONTHS = {
 }
 
 
-#TITLE OF THE APPLICATION
-#------------------------
+# TITLE OF THE APPLICATION
+#-------------------------
 def show_title():
     dashes = len(TITLE) * "-"
     print(dashes)
@@ -47,8 +47,8 @@ def show_title():
     print()
 
 
-#DISPLAY MENU OPTIONS ON SCREEN
-#-------------------------------------------
+# DISPLAY MENU OPTIONS ON SCREEN
+#--------------------------------
 def display_menu(options):
     for key, value in options.items():
         print(f"    [{key}] {value.replace("_", " ")}")
@@ -59,7 +59,7 @@ def display_menu(options):
     return choice
 
 
-#USER INPUT AND CALL DISPLAY MENU FUNCTION
+# USER INPUT AND CALL DISPLAY MENU FUNCTION
 #-----------------------------------------
 def display_menu_on_selection(menu):
     print("Please enter the letter which corresponds with your desired choice:")
@@ -67,7 +67,7 @@ def display_menu_on_selection(menu):
     return display_menu(menu)
 
 
-#VALIDATING USER INPUT
+# VALIDATING USER INPUT
 #---------------------
 def user_selection(menu):
     while True:
@@ -84,8 +84,8 @@ def user_selection(menu):
     return choice
 
 
-#DISPLAY UNIQUE PARKS
-#-----------------------
+# DISPLAY UNIQUE PARKS
+#----------------------
 def unique_parks(reviews):
     parks = []
     # parks = list(set(reviews[-1]))
@@ -103,7 +103,7 @@ def unique_parks(reviews):
     return PARKS_OPTIONS
 
 
-##INPUT VALIDATIONS MESSAGE OUTPUT
+# INPUT VALIDATIONS MESSAGE OUTPUT
 #---------------------------------
 def confirm_choice(choice, menu_options):
     #Confirm a valid menu selection using the assigned wording.
@@ -115,7 +115,7 @@ def display_invalid_choice():
     print("Invalid menu choice!. Please try again.\n")
 
 
-##USER INPUT FOR THE LOCATION
+# USER INPUT FOR THE LOCATION
 #----------------------------
 def location_input(reviews):
     print("Please type the location you would like to review: ")
@@ -128,32 +128,32 @@ def location_input(reviews):
         print("Please enter correct location!, try again.\n")
 
 
-#Collecting user input for the year
+# Collecting user input for the year
 def year(reviews):
     print("Please type the year: ")
 
     while True:
-        year_of_review = input("Year: ").strip()
+        year_of_review = input("Year: ").strip()  #collecting input for the year
         for review in reviews:
-            if year_of_review in review[-3].split("-")[0]:
+            if year_of_review in review[-3].split("-")[0]:  #
                 return year_of_review
         print("Please enter year correctly!, try again.\n")
 
-
+# Listing reviews by park and calculate average for each location
 def reviews_location_park(reviews):
-    #List of unique parks
-    unique_parks = PARKS_OPTIONS.values()
+    unique_parks = PARKS_OPTIONS.values()  # List of unique parks
 
-    #Going through each park
-    for park in unique_parks:
-        # -------------------
+
+    for park in unique_parks:  # Going through each park
+
+        # -------------------#
         average_by_park = {} # to hold the dicts for location, averages by park
-        # -------------------
+        # -------------------#
 
-        #Filtering out reviews by the park
-        reviews_by_park = visual.reviews_for_specific_park(park, reviews)
 
-        #List of unique locations
+        reviews_by_park = visual.reviews_for_specific_park(park, reviews)  # Filtering out reviews by the park
+
+        # List of unique locations
         locations = []
         for review in reviews_by_park:
             locations.append(review[-2])
@@ -161,18 +161,17 @@ def reviews_location_park(reviews):
         #creating list of unique locations to use in the loop
         unique_locations = list(set(locations))
 
-        #-----------------
-        all_locations = [] # to hold the dict pairs of location, average
-        #-----------------
+        #------------------#
+        all_locations = [] # To hold the dict pairs of location, average
+        #------------------#
 
-        #Iterate through each location
-        for location in unique_locations:
+        for location in unique_locations:  # Iterate through each location
 
             # Variables for the calculation
             total_reviews = 0
             number_of_reviews = 0
 
-            #Iterating through each review and totaling reviews to calculate average per location
+            # Iterating through each review and totaling reviews to calculate average per location
             for review in reviews_by_park:
                 if location == review[-2]:
                     total_reviews += int(review[1])
@@ -180,16 +179,13 @@ def reviews_location_park(reviews):
 
             average = total_reviews / number_of_reviews
 
-            #Creating dict for each location and average
+            # Creating dict for each location and average
             location_dict = {"location" : location, "average" : round(average, 2)}
-            #Creating a list to collect all location, average per parks
-            all_locations.append(location_dict)
+            all_locations.append(location_dict)  #Creating a list to collect all location, average per parks
 
-        #Adding all the averages per location to the related park
-        average_by_park[park] = all_locations
+        average_by_park[park] = all_locations  # Adding all the averages per location to the related park
 
-        for key, value in average_by_park.items():
-            #Create a table with the data
+        for key, value in average_by_park.items():  # Create a table with the data
             print(
             f"|{"-" * 48}|\n| {key}{" " * (35 - len(key))}|  Average  |\n|{"-" * 48}|")
             for x in value:
@@ -199,8 +195,8 @@ def reviews_location_park(reviews):
             print(f"|{"-" * 48}|\n")
 
 
-#CLASS FOR THE REPORTS
-#---------------------
+# CLASS FOR THE REPORTS
+#----------------------
 class Reports:
     def __init__(self, year, park, location):
         self.year = year
@@ -208,30 +204,25 @@ class Reports:
         self.location = location
         self.header, self.reviews = process.read_csv_rows()
 
-    #See all the reviews for a specific park.
-    def reviews_by_park(self):
+    def reviews_by_park(self):  # See all the reviews for a specific park.
         for review in self.reviews:
             park = review[-1]
-
-            #Only print reviews for the specific park.
-            if park == self.park:
+            if park == self.park: # Only print reviews for the specific park.
                 print(review)
 
-    #See number of reviews for a specific park and location.
-    def number_of_reviews_by_park_location(self):
+    def number_of_reviews_by_park_location(self):  # See number of reviews for a specific park and location.
         No_of_reviews = 0
         for review in self.reviews:
             park = review[-1]
             location = review[-2].lower()
 
-            #Only print reviews when both location and park match.
-            if park == self.park and location == self.location:
+            if park == self.park and location == self.location: # Only print reviews when both location and park match.
                 No_of_reviews += 1
 
         print(f"park: {self.park.replace("_", " ")}\nNumber of Reviews: {No_of_reviews} Reviews\n")
 
-    ##See number of reviews for a specific park and year.
-    def reviews_by_park_year(self):
+
+    def reviews_by_park_year(self):  # See number of reviews for a specific park and year.
         sum_rating = 0
         number_of_ratings = 0
         for review in self.reviews:
@@ -239,8 +230,7 @@ class Reports:
             year_of_review = review[-3].split("-")[0]
             ratings = int(review[1])
 
-            #Only print reviews when both year and park match
-            if park == self.park and year_of_review == self.year:
+            if park == self.park and year_of_review == self.year:  # Only print reviews when both year and park match
                  sum_rating += ratings
                  number_of_ratings += 1
         average_rating = sum_rating / number_of_ratings

@@ -1,20 +1,17 @@
 import matplotlib.pyplot as plt
 import tui
 
-##Visualizing data according to the park
-def reviews_per_park(reviews):
+
+def reviews_per_park(reviews):  # Visualizing data according to the park
     #All the parks
     parks = []
-    # Collecting total reviews per park
-    total_reviews_park = {}
 
-    #Adding unique parks to the list
-    for row in reviews:
+    total_reviews_park = {} # Collecting total reviews per park
+    for row in reviews:  # Adding unique parks to the list
         if row[-1] not in parks:
             parks.append(row[-1])
 
-    #Calculating total reviews per park
-    for park in parks:
+    for park in parks:  # Calculating total reviews per park
         total_reviews = 0
         for row in reviews:
             if row[-1] == park:
@@ -29,8 +26,8 @@ def reviews_per_park(reviews):
 
     return labels, data
 
-#Filtering data according to the user selected park
-def reviews_for_specific_park(park, reviews):
+
+def reviews_for_specific_park(park, reviews):  # Filtering data according to the user selected park
     #Filtering data based on user selected park
     park_reviews = []
     for row in reviews:
@@ -38,28 +35,26 @@ def reviews_for_specific_park(park, reviews):
             park_reviews.append(row)
     return park_reviews
 
-#Visualizing data according to the park and location
-def reviews_park_location(filtered_data):
+
+def reviews_park_location(filtered_data):  # Visualizing data according to the park and location
+
     locations = []
-    # Creating list for the all the unique locations
-    for review in filtered_data:
+    for review in filtered_data:  # Creating list for the all the unique locations
         location = review[-2]
         if location not in locations:
             locations.append(location)
 
-    # Reviews per park and location
-    avg_reviews_location = {}
+    avg_reviews_location = {}  # Reviews per park and location
     for location in locations:
 
         number_of_reviews = 0
         total_reviews = 0
         for row in filtered_data:
-            # Calculating average for the reviews
             if row[-2] == location:
                 total_reviews += int(row[1])
                 number_of_reviews += 1
 
-        average = total_reviews / number_of_reviews
+        average = total_reviews / number_of_reviews # Calculating average for the reviews
         avg_reviews_location[location] = average
 
     # Sorting reviews descending order
@@ -71,8 +66,8 @@ def reviews_park_location(filtered_data):
 
     return labels, data
 
-#Visualizing data according to the park and month
-def reviews_per_park_month(filtered_data):
+
+def reviews_per_park_month(filtered_data):  # Visualizing data according to the park and month
     reviews_by_month = {}
 
     for month_no, month_name in tui.MONTHS.items():
@@ -80,10 +75,8 @@ def reviews_per_park_month(filtered_data):
         total_reviews = 0
         number_of_reviews = 0
         for row in filtered_data:
-            #Excluding missing values in month column
-            if row[2] != "missing":
-                #Month value from the filtered data by park
-                if int(row[2].split("-")[1]) == month_no:
+            if row[2] != "missing":  # Excluding missing values in month column
+                if int(row[2].split("-")[1]) == month_no:  # Month value from the filtered data by park
                     total_reviews += float(row[1])
                     number_of_reviews += 1
 
@@ -96,7 +89,7 @@ def reviews_per_park_month(filtered_data):
     return labels, data
 
 
-#VISUALIZING DATA ACCORDING TO THE MENU CHOICE
+# VISUALIZING DATA ACCORDING TO THE MENU CHOICE
 #---------------------------------------------
 class VisualizingData:
     def __init__(self, labels, data, park):
@@ -104,7 +97,7 @@ class VisualizingData:
         self.data = data
         self.park = park
 
-    def reviews_per_park(self):
+    def reviews_per_park(self):  # Plotting data into the pie chart
         title = "NUMBER OF REVIEWS FOR EACH PARK"
         plt.figure(figsize=(8, 6))
         new_labels = [f'{l} [{s}]' for l, s in zip(self.labels, self.data)]
@@ -116,7 +109,7 @@ class VisualizingData:
         plt.tight_layout()
         plt.show()
 
-    def reviews_per_park_location(self):
+    def reviews_per_park_location(self): # Plotting data into the bar chart (Avg. reviews, park, location)
 
         title = f"AVERAGE REVIEWS PER LOCATIONS - {self.park.upper().replace("_", " ")} "
         x = self.labels
@@ -132,7 +125,7 @@ class VisualizingData:
         plt.tight_layout()
         plt.show()
 
-    def reviews_per_park_month(self):
+    def reviews_per_park_month(self): # Plotting data into the bar chart (Avg. reviews, park, month)
         title = f"AVERAGE REVIEWS PER MONTH FOR THE {self.park.upper().replace("_", " ")}"
         x = self.labels
         y = self.data
