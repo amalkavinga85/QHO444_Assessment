@@ -1,23 +1,22 @@
 import process
 import tui
-from tui import Reports
-from visual import *
+import visual
 
 ### MAIN APPLICATION ###
 def application():
 
-    #Displaying menu title at the beginning of the application.
+    # Displaying menu title at the beginning of the application.
     tui.show_title()
 
-    #Importing all the reviews and headers. after counting the number of reviews made.
+    # Importing all the reviews and headers. after counting the number of reviews made.
     header, reviews = process.read_csv_rows()
     process.display_load_complete(len(reviews))
 
-    #Populate unique ranches in empty BRANCHES_OPTIONS dictionary.
+    # Populate unique ranches in empty BRANCHES_OPTIONS dictionary.
     tui.unique_parks(reviews)
 
     while True:
-        #Main menu options and returning the user selected option
+        # Main menu options and returning the user selected option
         choice = tui.user_selection(tui.MAIN_MENU_OPTIONS)
 
         # Collect park options (A, B, C)
@@ -36,14 +35,14 @@ def application():
             # "A": "View Reviews by Branch(park)"
             #------------------------------------
             if choice == 'A':
-                #Passing full menu to get selected option (A or B ...)
+                # Passing full menu to get selected option (A or B ...)
                 choice = tui.user_selection(tui.PARKS_OPTIONS)
 
-                #Checking if selected choice in the options or not
+                # Checking if selected choice in the options or not
                 for selected in list_of_parks:
                     if choice == selected:
                         park = tui.PARKS_OPTIONS[choice]
-                        report = Reports(year="", park=park, location="")
+                        report = process.Reports(year="", park=park, location="")
 
                         # execute class method to run report by park
                         report.reviews_by_park()
@@ -59,50 +58,50 @@ def application():
                     if choice == selected:
                         park = tui.PARKS_OPTIONS[choice]
                         location = tui.location_input(reviews)
-                        report = Reports(year="", park=park, location=location)
+                        report = process.Reports(year="", park=park, location=location)
 
-                        #Execute class method to run report by park and location
+                        # Execute class method to run report by park and location
                         report.number_of_reviews_by_park_location()
                         print()
 
-            #Average Score per year by Park
+            # Average Score per year by Park
             #-------------------------------
             elif choice == "C":
                 choice = tui.user_selection(tui.PARKS_OPTIONS)
-                #Checking if selected choice in the options or not.
+                # Checking if selected choice in the options or not.
                 for selected in list_of_parks:
 
                     if choice == selected:
                         park = tui.PARKS_OPTIONS[choice]
                         year = tui.year(reviews)
-                        report = Reports(year=year, park=park, location="")
+                        report = process.Reports(year=year, park=park, location="")
 
-                        #Execute class method to run report by park and year.
+                        # Execute class method to run report by park and year.
                         report.reviews_by_park_year()
                         print()
 
-            #Average Score per Park by Reviewer Location
+            # Average Score per Park by Reviewer Location
             #--------------------------------------------
             elif choice == "D":
-                tui.reviews_location_park(reviews)
+               process.reviews_location_park(reviews)
 
 
-        ##OPTION-B - Visualize Data
+        ## OPTION-B - Visualize Data
         #--------------------------
         elif choice == "B": #Visualize Data
             # Sub-menu selection for view data
             choice = tui.user_selection(tui.SUB_MENU_OPTION_B)
 
-            #Most reviewed Parks
+            # Most reviewed Parks
             #-------------------
             if choice == 'A': #Most reviewed Parks
-                labels, data = reviews_per_park(reviews)
+                labels, data = visual.reviews_per_park(reviews)
                 # Plotting data in pie chart
-                pie_chart = VisualizingData(labels=labels, data=data, park="")
+                pie_chart = visual.VisualizingData(labels=labels, data=data, park="")
                 pie_chart.reviews_per_park()
                 print()
 
-            #Park Ranking by Nationality
+            # Park Ranking by Nationality
             #---------------------------
             elif choice == 'B':
                 #User input for the park
@@ -111,18 +110,18 @@ def application():
                     if choice == selected:
                         park = tui.PARKS_OPTIONS[choice]
 
-                        #Filtering data according the park
-                        filtered_reviews = reviews_for_specific_park(park=park, reviews=reviews)
+                        # Filtering data according the park
+                        filtered_reviews = visual.reviews_for_specific_park(park=park, reviews=reviews)
 
-                        #Passing filtered data to the function to calculate avg per location
-                        labels, data = reviews_park_location(filtered_reviews)
+                        # Passing filtered data to the function to calculate avg per location
+                        labels, data = visual.reviews_park_location(filtered_reviews)
 
                         # Plotting data in bar chart
-                        bar_chart = VisualizingData(labels=labels, data=data, park=park)
+                        bar_chart = visual.VisualizingData(labels=labels, data=data, park=park)
                         bar_chart.reviews_per_park_location()
                         print()
 
-            #Most Popular Month by Park
+            # Most Popular Month by Park
             # --------------------------
             elif choice == 'C':
                 # User input for the park
@@ -132,22 +131,32 @@ def application():
                         park = tui.PARKS_OPTIONS[choice]
 
                         # Filtering data according the park
-                        filtered_reviews = reviews_for_specific_park(park=park, reviews=reviews)
+                        filtered_reviews = visual.reviews_for_specific_park(park=park, reviews=reviews)
 
                         # Passing filtered data to the function per month (ignoring the year)
-                        labels, data = reviews_per_park_month(filtered_reviews)
+                        labels, data = visual.reviews_per_park_month(filtered_reviews)
 
-                        #Plotting data in bar chart
-                        bar_chart = VisualizingData(labels=labels, data=data, park=park)
+                        # Plotting data in bar chart
+                        bar_chart = visual.VisualizingData(labels=labels, data=data, park=park)
                         bar_chart.reviews_per_park_month()
                         print()
 
-        ##OPTION- C - Export data (CSV, TXT, JSON)
+        ## OPTION- C - Export data (CSV, TXT, JSON)
         # -----------------------------
         elif choice == "C":  # Exporting data to a file
-            pass
+            choice = tui.user_selection(tui.FILE_TYPES)
 
-        ##OPTION- X - Exit the program
+            if choice == 'A':
+                pass
+            elif choice == 'B':
+                pass
+            elif choice == 'C':
+                pass
+
+
+
+
+        ## OPTION- X - Exit the program
         #-----------------------------
         elif choice == "X": #Exit from the menu
             break
