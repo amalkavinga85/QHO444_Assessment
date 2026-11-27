@@ -1,5 +1,5 @@
 
-TITLE= "Disneyland Review Analyser"
+TITLE = "Disneyland Review Analyser"
 
 MAIN_MENU_OPTIONS = {
     "A": "View Data",
@@ -45,7 +45,9 @@ FILE_TYPES = {
 }
 
 # TITLE OF THE APPLICATION
-#-------------------------
+# -------------------------
+
+
 def show_title():
     dashes = len(TITLE) * "-"
     print(dashes)
@@ -55,30 +57,30 @@ def show_title():
 
 
 # DISPLAY MENU OPTIONS ON SCREEN
-#--------------------------------
+# --------------------------------
 def display_menu(options):
     for key, value in options.items():
         print(f"    [{key}] {value.replace("_", " ")}")
 
-    #Selecting the option from the menu.
+    # Selecting the option from the menu.
     print("\nEnter Choice: ", end="")
     choice = input().strip().upper()
     return choice
 
 
 # USER INPUT AND CALL DISPLAY MENU FUNCTION
-#-----------------------------------------
+# -----------------------------------------
 def display_menu_on_selection(menu):
     print("Please enter the letter which corresponds with your desired choice:")
-    #Display main menu and return the selected menu choice.
+    # Display main menu and return the selected menu choice.
     return display_menu(menu)
 
 
 # VALIDATING USER INPUT
-#---------------------
+# ---------------------
 def user_selection(menu):
     while True:
-        #Display the sub-menu and return the user's choice.
+        # Display the sub-menu and return the user's choice.
         choice = display_menu_on_selection(menu)
 
         # Validation the input choice
@@ -92,18 +94,18 @@ def user_selection(menu):
 
 
 # DISPLAY UNIQUE PARKS
-#----------------------
+# ----------------------
 def unique_parks(reviews):
     parks = []
     # parks = list(set(reviews[-1]))
     for review in reviews:
         parks.append(review[-1])
 
-    #Create list of unique parks
+    # Create list of unique parks
     unique_park_options = list(set(parks))
 
-    #Assigning character for the park and converting the list to dictionary
-    char_num = ord('A') #Starting character A (ASCII character value)
+    # Assigning character for the park and converting the list to dictionary
+    char_num = ord('A')  # Starting character A (ASCII character value)
     for park in unique_park_options:
         PARKS_OPTIONS[chr(char_num)] = park
         char_num += 1
@@ -111,18 +113,20 @@ def unique_parks(reviews):
 
 
 # INPUT VALIDATIONS AND OUTPUT MESSAGE
-#-------------------------------------
+# -------------------------------------
 def confirm_choice(choice, menu_options):
-    #Confirm a valid menu selection using the assigned wording.
-    print(f"You have chosen option {choice} - {menu_options[choice].replace("_", " ")}.\n")
+    # Confirm a valid menu selection using the assigned wording.
+    print(
+        f"You have chosen option {choice} - {menu_options[choice].replace("_", " ")}.\n")
+
 
 def display_invalid_choice():
-    #Inform the user that their menu choice was not valid.
+    # Inform the user that their menu choice was not valid.
     print("Invalid menu choice!. Please try again.\n")
 
 
 # USER INPUT FOR THE LOCATION
-#----------------------------
+# ----------------------------
 def location_input(reviews):
     print("Please type the location you would like to review: ")
 
@@ -135,19 +139,14 @@ def location_input(reviews):
 
 
 # USER INPUT FOR THE YEAR
-#------------------------
+# ------------------------
 def year(reviews):
     print("Please type the year: ")
 
     while True:
-        year_of_review = input("Year: ").strip()  #collecting input for the year
+        # collecting input for the year
+        year_of_review = input("Year: ").strip()
         for review in reviews:
             if year_of_review in review[-3].split("-")[0]:  #
                 return year_of_review
         print("Please enter year correctly!, try again.\n")
-
-
-
-
-
-

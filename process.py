@@ -1,92 +1,50 @@
 import csv
 import json
-
-from pandas.core.methods.to_dict import to_dict
-from pip._internal.models import index
-
 import tui
 import visual
 
-def read_csv_rows(filepath="disneyland_reviews.csv"):  # Read data from cvs and adding to a list
+
+# Read data from cvs and adding to a list
+def read_csv_rows(filepath="disneyland_reviews.csv"):
 
     reviews = []
     with open(filepath, newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
-        header = next(reader) #skip header row
+        header = next(reader)  # skip header row
         for row in reader:
             reviews.append(row)
     return header, reviews
 
 
 # OW COUNT OF THE DATA
-#----------------------
+# ----------------------
 def display_load_complete(row_count):
     print("The dataset has finished loading.")
     print(f"There are {row_count} rows in the dataset.\n")
 
 
-# CLASS FOR THE REPORTS
-#----------------------
-class Reports:
-    def __init__(self, year, park, location):
-        self.year = year
-        self.park = park
-        self.location = location
-        self.header, self.reviews = read_csv_rows()
-
-    def reviews_by_park(self):  # See all the reviews for a specific park.
-        for review in self.reviews:
-            park = review[-1]
-            if park == self.park: # Only print reviews for the specific park.
-                print(review)
-
-    def number_of_reviews_by_park_location(self):  # See number of reviews for a specific park and location.
-        No_of_reviews = 0
-        for review in self.reviews:
-            park = review[-1]
-            location = review[-2].lower()
-
-            if park == self.park and location == self.location: # Only print reviews when both location and park match.
-                No_of_reviews += 1
-
-        print(f"park: {self.park.replace("_", " ")}\nNumber of Reviews: {No_of_reviews} Reviews\n")
-
-
-    def reviews_by_park_year(self):  # See number of reviews for a specific park and year.
-        sum_rating = 0
-        number_of_ratings = 0
-        for review in self.reviews:
-            park = review[-1]
-            year_of_review = review[-3].split("-")[0]
-            ratings = int(review[1])
-
-            if park == self.park and year_of_review == self.year:  # Only print reviews when both year and park match
-                 sum_rating += ratings
-                 number_of_ratings += 1
-        average_rating = sum_rating / number_of_ratings
-        print(f"park: {self.park.replace("_", " ")}\nAverage Rating: {average_rating:.2f} Ratings\n")
-
-
 # LISTING REVIEWS BY PARK AND CALCULATE AVERAGE PER LOCATION
-#-----------------------------------------------------------
+# -----------------------------------------------------------
 def reviews_location_park(reviews):
     unique_park_selections = tui.PARKS_OPTIONS.values()  # List of unique parks
 
     for park in unique_park_selections:  # Going through each park
         # -------------------#
-        average_by_park = {} # to hold the dicts for location, averages by park
+        average_by_park = {}  # to hold the dicts for location, averages by park
         # -------------------#
 
-        reviews_by_park = visual.reviews_for_specific_park(park, reviews)  # Filtering out reviews by the park
-        locations = [] # List of unique locations
+        reviews_by_park = visual.reviews_for_specific_park(
+            park, reviews)  # Filtering out reviews by the park
+        locations = []  # List of unique locations
         for review in reviews_by_park:
             locations.append(review[-2])
 
-        unique_locations = list(set(locations)) # creating list of unique locations to use in the loop
+        # creating list of unique locations to use in the loop
+        unique_locations = list(set(locations))
 
-        #------------------#
-        all_locations = [] # To hold the dict pairs of location, average
-        #------------------#
+        # ------------------#
+        all_locations = []  # To hold the dict pairs of location, average
+        # ------------------#
 
         for location in unique_locations:  # Iterate through each location
             # Variables for the calculation
@@ -102,23 +60,78 @@ def reviews_location_park(reviews):
             average = total_reviews / number_of_reviews
 
             # Creating dict for each location and average
-            location_dict = {"location" : location, "average" : round(average, 2)}
-            all_locations.append(location_dict)  #Creating a list to collect all location, average per parks
+            location_dict = {"location": location,
+                             "average": round(average, 2)}
+            # Creating a list to collect all location, average per parks
+            all_locations.append(location_dict)
 
-        average_by_park[park] = all_locations  # Adding all the averages per location to the related park
+        # Adding all the averages per location to the related park
+        average_by_park[park] = all_locations
 
         for key, value in average_by_park.items():  # Create a table with the data
             print(
-            f"|{"-" * 48}|\n| {key}{" " * (35 - len(key))}|  Average  |\n|{"-" * 48}|")
+                # Header
+                f"|{"-" * 48}|\n| {key}{" " * (35 - len(key))}|  Average  |\n|{"-" * 48}|")
             for x in value:
                 location = x['location']
                 average = x['average']
-                print(f"| {location}{"-" * (35 - len(location))}|{"-" * (9 - len(str(average)))} {average} |")
+                print(
+                    f"| {location}{"-" * (35 - len(location))}|{"-" * (9 - len(str(average)))} {average} |")
             print(f"|{"-" * 48}|\n")
 
 
+# CLASS FOR THE REPORTS
+# ----------------------
+class Reports:
+    def __init__(self, year, park, location):
+        self.year = year
+        self.park = park
+        self.location = location
+        self.header, self.reviews = read_csv_rows()
+
+    def reviews_by_park(self):  # See all the reviews for a specific park.
+        header = self.header
+        print(header)  # Header row
+
+        for review in self.reviews:
+            park = review[-1]
+            if park == self.park:  # Only print reviews for the specific park.
+                print(review)
+
+    # See number of reviews for a specific park and location.
+    def number_of_reviews_by_park_location(self):
+        No_of_reviews = 0
+        for review in self.reviews:
+            park = review[-1]
+            location = review[-2].lower()
+
+            # Only print reviews when both location and park match.
+            if park == self.park and location == self.location:
+                No_of_reviews += 1
+
+        print(
+            f"park: {self.park.replace("_", " ")}\nNumber of Reviews: {No_of_reviews} Reviews\n")
+
+    # See number of reviews for a specific park and year.
+    def reviews_by_park_year(self):
+        sum_rating = 0
+        number_of_ratings = 0
+        for review in self.reviews:
+            park = review[-1]
+            year_of_review = review[-3].split("-")[0]
+            ratings = int(review[1])
+
+            # Only print reviews when both year and park match
+            if park == self.park and year_of_review == self.year:
+                sum_rating += ratings
+                number_of_ratings += 1
+        average_rating = sum_rating / number_of_ratings
+        print(
+            f"park: {self.park.replace("_", " ")}\nAverage Rating: {average_rating:.2f} Ratings\n")
+
+
 # GENERATE SUMMARY TO WRITE ON THE FILE
-#--------------------------------------
+# --------------------------------------
 class Summary:
     def __init__(self):
         self.header, self.reviews = read_csv_rows()
@@ -130,7 +143,7 @@ class Summary:
         parks_summary = {}
 
         for park in parks:
-            data = {} # collecting data to write the file
+            data = {}  # collecting data to write the file
             number_of_reviews = 0  # Number of reviews per park
             positive_reviews = 0  # Rating is >= 3
             countries = []  # Countries per park
@@ -171,14 +184,14 @@ class ExportFiles:
                     f.write(f"  {key}: {value}\n")
                 f.write("\n")
 
-
     def to_csv(self):  # Create CSV file
-        field_names = set() # Unique field names in inner dictionary
+        field_names = set()  # Unique field names in inner dictionary
         for stats in self.data.values():
             field_names.update(stats.keys())
 
         all_fields = list(field_names)  # Converting set to a list
-        all_fields.insert(0, "Park") #  Inserting "Park" field name at the beginning of the field names.
+        # Inserting "Park" field name at the beginning of the field names.
+        all_fields.insert(0, "Park")
 
         with open("parks.csv", "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=all_fields)
@@ -193,14 +206,13 @@ class ExportFiles:
 
             for park, stats in self.data.items():
                 writer.writerow({
-                                 "Park": park,
-                                 num_reviews: stats[num_reviews],
-                                 num_pos_reviews: stats[num_pos_reviews],
-                                 tot_rating: stats[tot_rating],
-                                 avg_rating: stats[avg_rating],
-                                 num_countries: stats[num_countries],
-                                 })
-
+                    "Park": park,
+                    num_reviews: stats[num_reviews],
+                    num_pos_reviews: stats[num_pos_reviews],
+                    tot_rating: stats[tot_rating],
+                    avg_rating: stats[avg_rating],
+                    num_countries: stats[num_countries],
+                })
 
     def to_json(self):  # Create JSON file
         with open("Summary.json", "w", encoding="utf-8") as f:
