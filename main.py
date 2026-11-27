@@ -141,6 +141,7 @@ def application():
                         bar_chart.reviews_per_park_month()
                         print()
 
+
         ## OPTION- C - Export data (CSV, TXT, JSON)
         # -----------------------------
         elif choice == "C":  # Exporting data to a file
