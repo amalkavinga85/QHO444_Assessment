@@ -5,15 +5,13 @@ import visual
 ### MAIN APPLICATION ###
 def application():
 
-    # Displaying menu title at the beginning of the application.
-    tui.show_title()
+    tui.show_title()  # Displaying menu title at the beginning of the application.
 
     # Importing all the reviews and headers. after counting the number of reviews made.
     header, reviews = process.read_csv_rows()
     process.display_load_complete(len(reviews))
 
-    # Populate unique ranches in empty BRANCHES_OPTIONS dictionary.
-    tui.unique_parks(reviews)
+    tui.unique_parks(reviews) # Populate unique ranches in empty BRANCHES_OPTIONS dictionary.
 
     while True:
         # Main menu options and returning the user selected option
@@ -145,19 +143,21 @@ def application():
         ## OPTION- C - Export data (CSV, TXT, JSON)
         # -----------------------------
         elif choice == "C":  # Exporting data to a file
-            summary = process.Summary(file_extension="")
-            summary.data_process()
+            summary = process.Summary()  # Assigning the class for summary
+            data = summary.data_process()   # Calling data_process menthod
+
             choice = tui.user_selection(tui.FILE_TYPES)
-
-
             if choice == 'A':
-                pass
+                file_type = process.ExportFiles(data)
+                file_type.to_txt()
+
             elif choice == 'B':
-                pass
+                file_type = process.ExportFiles(data)
+                file_type.to_csv()
+
             elif choice == 'C':
-                pass
-
-
+                file_type = process.ExportFiles(data)
+                file_type.to_json()
 
 
         ## OPTION- X - Exit the program

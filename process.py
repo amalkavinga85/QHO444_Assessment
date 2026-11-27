@@ -149,7 +149,7 @@ class Summary:
             data['Number of Reviews'] = number_of_reviews
             data['Number of Positive Reviews'] = positive_reviews
             data['Total Ratings'] = total_rating
-            data['Average Rating'] = round(total_rating / number_of_reviews,2)
+            data['Average Rating'] = round(total_rating / number_of_reviews, 2)
             data['Number of Countries'] = len(set(countries))
 
             parks_summary[park] = data
@@ -188,7 +188,7 @@ class ExportFiles:
             num_reviews = "Number of Reviews"
             num_pos_reviews = "Number of Positive Reviews"
             tot_rating = "Total Ratings"
-            avg_rating = "Average Ratings"
+            avg_rating = "Average Rating"
             num_countries = "Number of Countries"
 
             for park, stats in self.data.items():
