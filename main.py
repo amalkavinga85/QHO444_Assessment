@@ -144,21 +144,19 @@ def application():
         ## OPTION- C - Export data (CSV, TXT, JSON)
         # -----------------------------
         elif choice == "C":  # Exporting data to a file
+            summary = process.Summary(file_extension="")
+            summary.data_process()
             choice = tui.user_selection(tui.FILE_TYPES)
-            summary = process.Summary()  # Assigning summary class
-            data = summary.data_process()  # calling data_process method
 
-            if choice == 'A': # Export to txt file
-                file_type = process.ExportFiles(data)
-                file_type.to_txt()
 
-            elif choice == 'B':  # Export to csv file
-                file_type = process.ExportFiles(data)
-                file_type.to_csv()
+            if choice == 'A':
+                pass
+            elif choice == 'B':
+                pass
+            elif choice == 'C':
+                pass
 
-            elif choice == 'C':  # Export to json file
-                file_type = process.ExportFiles(data)
-                file_type.to_json()
+
 
 
         ## OPTION- X - Exit the program
