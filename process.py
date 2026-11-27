@@ -1,4 +1,9 @@
 import csv
+import json
+
+from pandas.core.methods.to_dict import to_dict
+from pip._internal.models import index
+
 import tui
 import visual
 
@@ -114,26 +119,18 @@ def reviews_location_park(reviews):
 
 # GENERATE SUMMARY TO WRITE ON THE FILE
 #--------------------------------------
-
-
-#number of reviews for each park
-#number of positive reviews
-#average review score
-#number of countries reviewed each park
-
 class Summary:
-    def __init__(self, file_extension):
+    def __init__(self):
         self.header, self.reviews = read_csv_rows()
-        self.file_extension = file_extension
 
     def data_process(self):
         parks = tui.unique_parks(self.reviews)
         parks = parks.values()
 
         parks_summary = {}
-        summary = {} # collecting data to write the file
-        for park in parks:
 
+        for park in parks:
+            data = {} # collecting data to write the file
             number_of_reviews = 0  # Number of reviews per park
             positive_reviews = 0  # Rating is >= 3
             countries = []  # Countries per park
@@ -149,25 +146,62 @@ class Summary:
                         positive_reviews += 1
 
             # Appending data to "data" dictionary
-            summary['Number of Reviews'] = number_of_reviews
-            summary['Number of Positive Reviews'] = positive_reviews
-            summary['Total Ratings'] = total_rating
-            summary['Average Rating'] = round(total_rating / number_of_reviews,2)
-            summary['Number of Countries'] = len(set(countries))
+            data['Number of Reviews'] = number_of_reviews
+            data['Number of Positive Reviews'] = positive_reviews
+            data['Total Ratings'] = total_rating
+            data['Average Rating'] = round(total_rating / number_of_reviews,2)
+            data['Number of Countries'] = len(set(countries))
 
-            parks_summary[park] = summary
-        print(parks_summary)
-        parks_summary = {}
+            parks_summary[park] = data
 
-        # return summary
+        return parks_summary
 
 
 # EXPORT TO FILE BASED ON USER SELECTED FILE EXTENSION
 # ----------------------------------------------------
 class ExportFiles:
-    def __init__(self, filetype, data):
-        self.filetype = filetype
+    def __init__(self, data):
         self.data = data
 
-    def to_file(self):
-        pass
+    def to_txt(self):  # Create text file
+        with open("parks.txt", "w", encoding="utf-8") as f:
+            for park, stats in self.data.items():
+                f.write(f"{park}\n")
+                for key, value in stats.items():
+                    f.write(f"  {key}: {value}\n")
+                f.write("\n")
+
+
+    def to_csv(self):  # Create CSV file
+        field_names = set() # Unique field names in inner dictionary
+        for stats in self.data.values():
+            field_names.update(stats.keys())
+
+        all_fields = list(field_names)  # Converting set to a list
+        all_fields.insert(0, "Park") #  Inserting "Park" field name at the beginning of the field names.
+
+        with open("parks.csv", "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=all_fields)
+            writer.writeheader()
+
+            # Manually assigned field names to use in csv header
+            num_reviews = "Number of Reviews"
+            num_pos_reviews = "Number of Positive Reviews"
+            tot_rating = "Total Ratings"
+            avg_rating = "Average Ratings"
+            num_countries = "Number of Countries"
+
+            for park, stats in self.data.items():
+                writer.writerow({
+                                 "Park": park,
+                                 num_reviews: stats[num_reviews],
+                                 num_pos_reviews: stats[num_pos_reviews],
+                                 tot_rating: stats[tot_rating],
+                                 avg_rating: stats[avg_rating],
+                                 num_countries: stats[num_countries],
+                                 })
+
+
+    def to_json(self):  # Create JSON file
+        with open("Summary.json", "w", encoding="utf-8") as f:
+            json.dump(self.data, f, indent=4)
