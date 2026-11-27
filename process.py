@@ -130,6 +130,7 @@ class Summary:
         parks = tui.unique_parks(self.reviews)
         parks = parks.values()
 
+        parks_summary = {}
         summary = {} # collecting data to write the file
         for park in parks:
 
@@ -148,13 +149,17 @@ class Summary:
                         positive_reviews += 1
 
             # Appending data to "data" dictionary
-            summary['Park'] = park
             summary['Number of Reviews'] = number_of_reviews
             summary['Number of Positive Reviews'] = positive_reviews
             summary['Total Ratings'] = total_rating
+            summary['Average Rating'] = round(total_rating / number_of_reviews,2)
             summary['Number of Countries'] = len(set(countries))
 
-        return summary
+            parks_summary[park] = summary
+        print(parks_summary)
+        parks_summary = {}
+
+        # return summary
 
 
 # EXPORT TO FILE BASED ON USER SELECTED FILE EXTENSION

@@ -144,8 +144,9 @@ def application():
         ## OPTION- C - Export data (CSV, TXT, JSON)
         # -----------------------------
         elif choice == "C":  # Exporting data to a file
+            summary = process.Summary(file_extension="")
+            summary.data_process()
             choice = tui.user_selection(tui.FILE_TYPES)
-            summary = process.Summary(headers=header, reviews=reviews)
 
 
             if choice == 'A':

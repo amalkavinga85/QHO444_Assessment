@@ -4,6 +4,7 @@ TITLE= "Disneyland Review Analyser"
 MAIN_MENU_OPTIONS = {
     "A": "View Data",
     "B": "Visualize Data",
+    "C": "Export Data",
     "X": "Exit",
 }
 
@@ -38,9 +39,9 @@ MONTHS = {
 }
 
 FILE_TYPES = {
-    "A": "Export to TXT file",
-    "B": "Export to CSV file",
-    "C": "Export to JSON file",
+    "A": "Export to .TXT file",
+    "B": "Export to .CSV file",
+    "C": "Export to .JSON file",
 }
 
 # TITLE OF THE APPLICATION
