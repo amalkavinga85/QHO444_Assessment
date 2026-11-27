@@ -2,8 +2,7 @@ import csv
 import tui
 import visual
 
-file = "disneyland_reviews.csv"  # set variable for the file path
-def read_csv_rows(filepath=file):  # Read data from cvs and adding to a list
+def read_csv_rows(filepath="disneyland_reviews.csv"):  # Read data from cvs and adding to a list
 
     reviews = []
     with open(filepath, newline="", encoding="utf-8") as f:
@@ -19,6 +18,7 @@ def read_csv_rows(filepath=file):  # Read data from cvs and adding to a list
 def display_load_complete(row_count):
     print("The dataset has finished loading.")
     print(f"There are {row_count} rows in the dataset.\n")
+
 
 # CLASS FOR THE REPORTS
 #----------------------
@@ -112,20 +112,54 @@ def reviews_location_park(reviews):
             print(f"|{"-" * 48}|\n")
 
 
-# FILE EXPORTING
-#---------------
-
-class Summary():
-    def __init__(self,headers, reviews):
-        self.headers = headers
-        self.reviews = reviews
+# GENERATE SUMMARY TO WRITE ON THE FILE
+#--------------------------------------
 
 
-    def summary(self):
-        print(len(self.reviews))
+#number of reviews for each park
+#number of positive reviews
+#average review score
+#number of countries reviewed each park
+
+class Summary:
+    def __init__(self, file_extension):
+        self.header, self.reviews = read_csv_rows()
+        self.file_extension = file_extension
+
+    def data_process(self):
+        parks = tui.unique_parks(self.reviews)
+        parks = parks.values()
+
+        summary = {} # collecting data to write the file
+        for park in parks:
+
+            number_of_reviews = 0  # Number of reviews per park
+            positive_reviews = 0  # Rating is >= 3
+            countries = []  # Countries per park
+            total_rating = 0  # Total rating per park
+
+            for review in self.reviews:
+                if review[-1] == park:
+                    number_of_reviews += 1
+                    countries.append(review[-2])
+                    total_rating += int(review[1])
+
+                    if int(review[1]) >= 3:  # Positive reviews
+                        positive_reviews += 1
+
+            # Appending data to "data" dictionary
+            summary['Park'] = park
+            summary['Number of Reviews'] = number_of_reviews
+            summary['Number of Positive Reviews'] = positive_reviews
+            summary['Total Ratings'] = total_rating
+            summary['Number of Countries'] = len(set(countries))
+
+        return summary
 
 
-class ExportFile():
+# EXPORT TO FILE BASED ON USER SELECTED FILE EXTENSION
+# ----------------------------------------------------
+class ExportFiles:
     def __init__(self, filetype, data):
         self.filetype = filetype
         self.data = data

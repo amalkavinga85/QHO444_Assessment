@@ -145,6 +145,8 @@ def application():
         # -----------------------------
         elif choice == "C":  # Exporting data to a file
             choice = tui.user_selection(tui.FILE_TYPES)
+            summary = process.Summary(headers=header, reviews=reviews)
+
 
             if choice == 'A':
                 pass
