@@ -30,7 +30,8 @@ def reviews_location_park(reviews):
 
     for park in unique_park_selections:  # Going through each park
         # -------------------#
-        average_by_park = {}  # to hold the dicts for location, averages by park
+        # to hold the dicts for location, averages by park
+        average_by_park = {}
         # -------------------#
 
         reviews_by_park = visual.reviews_for_specific_park(
@@ -51,7 +52,7 @@ def reviews_location_park(reviews):
             total_reviews = 0
             number_of_reviews = 0
 
-            # Iterating through each review and totaling reviews to calculate average per location
+            # Iterating through each review and totaling reviews
             for review in reviews_by_park:
                 if location == review[-2]:
                     total_reviews += int(review[1])
@@ -68,7 +69,8 @@ def reviews_location_park(reviews):
         # Adding all the averages per location to the related park
         average_by_park[park] = all_locations
 
-        for key, value in average_by_park.items():  # Create a table with the data
+        # Create a table with the data
+        for key, value in average_by_park.items():
             print(
                 # Header
                 f"|{"-" * 48}|\n| {key}{" " * (35 - len(key))}|  Average  |\n|{"-" * 48}|")
@@ -177,7 +179,7 @@ class ExportFiles:
         self.data = data
 
     def to_txt(self):  # Create text file
-        with open("parks.txt", "w", encoding="utf-8") as f:
+        with open("Summary.txt", "w", encoding="utf-8") as f:
             for park, stats in self.data.items():
                 f.write(f"{park}\n")
                 for key, value in stats.items():
@@ -193,7 +195,7 @@ class ExportFiles:
         # Inserting "Park" field name at the beginning of the field names.
         all_fields.insert(0, "Park")
 
-        with open("parks.csv", "w", newline="", encoding="utf-8") as f:
+        with open("Summary.csv", "w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=all_fields)
             writer.writeheader()
 
