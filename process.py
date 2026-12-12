@@ -5,7 +5,7 @@ import visual
 
 
 # Read data from cvs and adding to a list
-def read_csv_rows(filepath="disneyland_reviews.csv"):
+def read_csv_rows(filepath="data/disneyland_reviews.csv"):
 
     reviews = []
     with open(filepath, newline="", encoding="utf-8") as f:
