@@ -16,7 +16,7 @@ def read_csv_rows(filepath="data/disneyland_reviews.csv"):
     return header, reviews
 
 
-# OW COUNT OF THE DATA
+# ROW COUNT OF THE DATA
 # ----------------------
 def display_load_complete(row_count):
     print("The dataset has finished loading.")
